@@ -13,12 +13,18 @@ export function initialQuizState(): QuizState {
   return { questionIndex: 0, selected: null, checked: false, missed: false, points: 0, score: null };
 }
 
-export function quizOptions(question: QuizQuestion, index: number): [string, string, string] {
-  const [wrong1, wrong2] = question.distractors;
+export function quizOptions(question: QuizQuestion, index: number): string[] {
+  const wrong = question.distractors;
   const right = question.correct;
-  if (index === 0) return [wrong1, right, wrong2];
-  if (index === 1) return [wrong2, wrong1, right];
-  return [right, wrong2, wrong1];
+  if (wrong.length === 2) {
+    const [wrong1, wrong2] = wrong;
+    if (index === 0) return [wrong1, right, wrong2];
+    if (index === 1) return [wrong2, wrong1, right];
+    return [right, wrong2, wrong1];
+  }
+  const choices = [...wrong];
+  choices.splice(index % (choices.length + 1), 0, right);
+  return choices;
 }
 
 export function quizChoiceIsCorrect(options: readonly string[], selected: number | null, correct: string): boolean {

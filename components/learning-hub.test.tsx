@@ -2,7 +2,7 @@ import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { LearningHub } from "@/components/learning-hub";
-import { course } from "@/lib/course";
+import { course, ethicsCourse } from "@/lib/course";
 import { previewProgress, STORAGE_KEY } from "@/lib/progress";
 
 const output = course.modules[2];
@@ -100,6 +100,40 @@ describe("learning hub", () => {
     render(<LearningHub />);
     await screen.findByRole("heading", { name: /Solving Common Teacher/ });
     await waitFor(() => expect(window.localStorage.getItem(STORAGE_KEY)).toBeTruthy());
-    expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "{}").doneLessons).toEqual(previewProgress.doneLessons);
+    const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "{}");
+    expect(saved.version).toBe(2);
+    expect(saved.courses[course.id].doneLessons).toEqual(previewProgress.doneLessons);
+    expect(saved.courses[ethicsCourse.id].doneLessons).toEqual([]);
+  });
+
+  it("opens the ethics guide without changing the challenges course", async () => {
+    const user = userEvent.setup();
+    render(<LearningHub initialProgress={previewProgress} persist={false} />);
+    await user.click(screen.getByRole("button", { name: "All courses" }));
+    expect(screen.getByRole("heading", { level: 1, name: "All courses" })).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: /AI Ethics in Education: A Simple Guide for Teachers/ }));
+
+    expect(screen.getByRole("heading", { level: 1, name: ethicsCourse.title })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "Situation 1" })).toBeTruthy();
+    expect(screen.getByText("0 of 7 modules completed")).toBeTruthy();
+    expect(screen.getByText("18 situations")).toBeTruthy();
+    expect(screen.getAllByText("Practical guidance for non-technical teachers").length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByRole("button", { name: /Open practice lab/ })).toBeNull();
+
+    await user.click(screen.getAllByRole("button", { name: /Protecting Student Privacy/ })[0]);
+    await user.click(screen.getByRole("button", { name: /Module quiz/ }));
+    const privacy = ethicsCourse.modules[1].quiz;
+    expect(screen.getByText(privacy[0].scenario ?? "")).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: privacy[0].correct }));
+    await user.click(screen.getByRole("button", { name: /Check answer/ }));
+    expect(screen.getByText(privacy[0].why)).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: /Next question/ }));
+    expect(screen.getByText(privacy[1].scenario ?? "")).toBeTruthy();
+    expect(screen.getByRole("button", { name: privacy[1].correct })).toBeTruthy();
+
+    await user.click(screen.getByRole("button", { name: "All courses" }));
+    await user.click(screen.getByRole("button", { name: /Solving Common Teacher Challenges with AI/ }));
+    expect(screen.getByRole("progressbar", { name: "Course progress" }).getAttribute("aria-valuenow")).toBe("25");
+    expect(screen.getByRole("heading", { level: 2, name: "Apply a 5-point review checklist to every output" })).toBeTruthy();
   });
 });

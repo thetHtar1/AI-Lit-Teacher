@@ -1,9 +1,11 @@
+import ethicsFile from "@/data/ai-ethics.json";
 import courseFile from "@/data/course.json";
 
 export type QuizQuestion = {
   question: string;
+  scenario?: string;
   correct: string;
-  distractors: [string, string];
+  distractors: string[];
   why: string;
 };
 
@@ -27,7 +29,9 @@ export type CourseModule = {
   before: string;
   after: string;
   practice: string[];
-  quiz: [QuizQuestion, QuizQuestion, QuizQuestion];
+  checklist: string[];
+  workedExample: boolean;
+  quiz: QuizQuestion[];
 };
 
 export type Course = {
@@ -36,6 +40,10 @@ export type Course = {
   purpose: string;
   overallGoal: string;
   outcome: string;
+  subtitle: string;
+  audience: string;
+  finalMessage: string;
+  includeOnboarding: boolean;
   hubName: string;
   hubTagline: string;
   courseLabel: string;
@@ -51,23 +59,38 @@ export type Course = {
 
 type Step = Record<string, unknown>;
 
+type ScenarioQuestion = {
+  id: string;
+  scenario: string;
+  question: string;
+  options: string[];
+  correctAnswer: string;
+  explanation: string;
+};
+
 type SourceModule = {
   id: string;
   title: string;
-  purpose: string;
-  teacherPainPoint: string;
-  detailedProcess: Record<string, Step>;
-  teacherSupport: string;
+  purpose?: string;
+  teacherPainPoint?: string;
+  detailedProcess?: Record<string, Step>;
+  teacherSupport?: string;
+  quickChecklist?: string[];
+  scenarioQuestions?: ScenarioQuestion[];
 };
 
 type SourceCourse = {
   course: {
     id: string;
     title: string;
-    purpose: string;
-    overallGoal: string;
+    purpose?: string;
+    overallGoal?: string;
+    subtitle?: string;
+    targetAudience?: string;
+    estimatedDuration?: string;
+    finalMessage?: string;
     modules: SourceModule[];
-    courseOutcome: string;
+    courseOutcome?: string;
   };
 };
 
@@ -102,9 +125,18 @@ const FIELD_LABELS: Record<string, string> = {
   recommendedFormats: "Save as",
   decision: "Decision",
   principle: "Principle",
+  content: "Guidance",
+  simpleAnalogy: "A simple picture",
+  safeExample: "Safe example",
+  unsafeExample: "Unsafe example",
+  actions: "What to do",
+  guidance: "How to say it",
+  questions: "Questions to ask",
+  exampleRules: "Example rules",
+  habits: "Habits",
 };
 
-const QUIZZES: Record<string, [QuizQuestion, QuizQuestion, QuizQuestion]> = {
+const QUIZZES: Record<string, QuizQuestion[]> = {
   "mod-1": [
     {
       question: "Which structure gives an AI tool a clear classroom request?",
@@ -255,7 +287,7 @@ function asText(value: unknown): string {
 
 function blocksFor(step: Step): LessonBlock[] {
   return Object.entries(step)
-    .filter(([key]) => key !== "action")
+    .filter(([key]) => key !== "action" && key !== "title")
     .map(([key, value]) => ({
       label: FIELD_LABELS[key] ?? key,
       text: asText(value),
@@ -268,74 +300,183 @@ function pairFrom(module: SourceModule, blocks: LessonBlock[][]): { before: stri
   const before = flat.find((block) => block.label === "Before")?.text;
   const after = flat.find((block) => block.label === "After")?.text;
   if (before && after) return { before, after };
-  const preferred = ["Principle", "Example prompt", "Safe practice", "Formula", "Example", "Steps", "Rule"];
+  const unsafe = flat.find((block) => block.label === "Unsafe example")?.text;
+  const safe = flat.find((block) => block.label === "Safe example")?.text;
+  if (unsafe && safe) return { before: unsafe, after: safe };
+  const preferred = ["Principle", "Example prompt", "Safe practice", "Formula", "Example", "Steps", "Rule", "Guidance", "Habits", "Example rules"];
   const concrete = preferred
     .map((label) => flat.find((block) => block.label === label)?.text)
     .find((text) => text);
   return {
-    before: module.teacherPainPoint,
-    after: concrete ?? module.teacherSupport,
+    before: module.teacherPainPoint ?? "",
+    after: concrete ?? module.teacherSupport ?? module.purpose ?? "",
   };
 }
 
-function projectModule(module: SourceModule, index: number): CourseModule {
-  const steps = Object.values(module.detailedProcess);
-  const lessonBlocks = steps.map(blocksFor);
-  const pair = pairFrom(module, lessonBlocks);
-  const quiz = QUIZZES[module.id];
-  if (!quiz) throw new Error(`Missing knowledge check for ${module.id}`);
+function scenarioQuiz(module: SourceModule): QuizQuestion[] | null {
+  const questions = module.scenarioQuestions ?? [];
+  if (questions.length === 0) return null;
+  return questions.map((item) => ({
+    scenario: item.scenario,
+    question: item.question,
+    correct: item.correctAnswer,
+    distractors: item.options.filter((option) => option !== item.correctAnswer),
+    why: item.explanation,
+  }));
+}
+
+function projectScenarioModule(module: SourceModule, index: number): CourseModule {
+  const questions = module.scenarioQuestions ?? [];
+  const lessonBlocks = questions.map((item) => [
+    { label: "Situation", text: item.scenario },
+    { label: "Question", text: item.question },
+  ]);
+  const purpose = module.purpose ?? `Practice ${questions.length} classroom situations.`;
+  const support = "Read the situation, then choose a response in the knowledge check.";
   return {
     id: module.id,
     icon: ICONS[index] ?? "book",
     title: module.title,
-    short: module.title.replace(/ Problems$/, ""),
-    purpose: module.purpose,
-    painPoint: module.teacherPainPoint,
-    support: module.teacherSupport,
-    description: module.purpose,
-    lessons: steps.map((step) => asText(step.action)),
+    short: module.title.replace(/ Problems$/, "").replace(/\?$/, ""),
+    purpose,
+    painPoint: module.teacherPainPoint ?? "",
+    support,
+    description: purpose,
+    lessons: questions.map((_, lessonIndex) => `Situation ${lessonIndex + 1}`),
     lessonBlocks,
-    tip: module.teacherSupport,
+    tip: support,
+    before: questions[0]?.scenario ?? "",
+    after: questions[0]?.question ?? "",
+    practice: lessonBlocks.map((blocks) => blocks.map((block) => `${block.label}: ${block.text}`).join(" ")),
+    checklist: module.quickChecklist ?? [],
+    workedExample: false,
+    quiz: scenarioQuiz(module) ?? [],
+  };
+}
+
+function projectModule(
+  module: SourceModule,
+  index: number,
+  quizzes: Record<string, QuizQuestion[]>,
+): CourseModule {
+  if ((module.scenarioQuestions ?? []).length > 0) return projectScenarioModule(module, index);
+  const steps = Object.values(module.detailedProcess ?? {});
+  const lessonBlocks = steps.map(blocksFor);
+  const pair = pairFrom(module, lessonBlocks);
+  const quiz = quizzes[module.id];
+  if (!quiz) throw new Error(`Missing knowledge check for ${module.id}`);
+  const purpose = module.purpose ?? "";
+  const support = module.teacherSupport ?? purpose;
+  return {
+    id: module.id,
+    icon: ICONS[index] ?? "book",
+    title: module.title,
+    short: module.title.replace(/ Problems$/, "").replace(/\?$/, ""),
+    purpose,
+    painPoint: module.teacherPainPoint ?? "",
+    support,
+    description: purpose,
+    lessons: steps.map((step) => asText(step.title) || asText(step.action)),
+    lessonBlocks,
+    tip: support,
     before: pair.before,
     after: pair.after,
     practice: lessonBlocks.map((blocks) => blocks.map((block) => `${block.label}: ${block.text}`).join(" ")),
+    checklist: module.quickChecklist ?? [],
+    workedExample: true,
     quiz,
   };
 }
 
-const projected = sourceCourse.course.modules.map(projectModule);
+const CHALLENGE_MATCHES = [
+  {
+    problem: "A request is short or vague and the draft is generic",
+    solution: "Use Role + Task + Context + Constraints + Format",
+  },
+  {
+    problem: "A draft may be inaccurate or the wrong reading level",
+    solution: "Apply the 5-point review checklist",
+  },
+  {
+    problem: "A prompt includes a student's name or grades",
+    solution: "Use a general description and leave personal information out",
+  },
+];
 
-export const course: Course = {
-  id: sourceCourse.course.id,
-  title: sourceCourse.course.title,
-  purpose: sourceCourse.course.purpose,
-  overallGoal: sourceCourse.course.overallGoal,
-  outcome: sourceCourse.course.courseOutcome,
-  hubName: "Classwise",
-  hubTagline: "Teacher Learning Hub",
-  courseLabel: "AI for Educators",
-  durationLabel: "~2 hours total",
+const ETHICS_MATCHES = [
+  {
+    problem: "You copy a list that includes student names and paste it into an AI tool.",
+    solution: "Remove all names and use general descriptions only",
+  },
+  {
+    problem: "A student asks if you created a quiz that started with an AI tool.",
+    solution: "I used an AI tool to help create the first version, then I checked and improved it",
+  },
+  {
+    problem: "Some students do not have internet access at home for an AI activity.",
+    solution: "Offer a non-AI alternative for students without access",
+  },
+];
+
+function situationCount(source: SourceCourse["course"]): number {
+  return source.modules.reduce((sum, module) => sum + (module.scenarioQuestions?.length ?? 0), 0);
+}
+
+function projectCourse(
+  source: SourceCourse["course"],
+  options: {
+    heroEyebrow: string;
+    durationLabel?: string;
+    includeOnboarding: boolean;
+    matches: Course["matches"];
+    quizzes: Record<string, QuizQuestion[]>;
+  },
+): Course {
+  const situations = situationCount(source);
+  return {
+    id: source.id,
+    title: source.title,
+    purpose: source.purpose ?? source.subtitle ?? "",
+    overallGoal: source.overallGoal ?? source.finalMessage ?? source.purpose ?? source.subtitle ?? "",
+    outcome: source.courseOutcome ?? source.subtitle ?? "",
+    subtitle: source.subtitle ?? "",
+    audience: source.targetAudience ?? "",
+    finalMessage: source.finalMessage ?? "",
+    includeOnboarding: options.includeOnboarding,
+    hubName: "Classwise",
+    hubTagline: "Teacher Learning Hub",
+    courseLabel: "AI for Educators",
+    durationLabel: options.durationLabel ?? (situations > 0 ? `${situations} situations` : ""),
+    heroEyebrow: options.heroEyebrow,
+    heroSummary: source.purpose ?? "Practice a responsible response to each classroom situation.",
+    onboardingTitle: "Get Comfortable with AI Interfaces",
+    onboardingSummary: "Get hands-on with chat and lesson-planning tools in a safe simulation.",
+    onboardingLead: "Practice with four simulated tools before opening a real one. No account needed, and nothing you type is sent to an AI service.",
+    matches: options.matches,
+    modules: source.modules.map((module, index) => projectModule(module, index, options.quizzes)),
+  };
+}
+
+export const course: Course = projectCourse(sourceCourse.course, {
   heroEyebrow: "Practical AI for educators",
-  heroSummary: sourceCourse.course.purpose,
-  onboardingTitle: "Get Comfortable with AI Interfaces",
-  onboardingSummary: "Get hands-on with chat and lesson-planning tools in a safe simulation.",
-  onboardingLead: "Practice with four simulated tools before opening a real one. No account needed, and nothing you type is sent to an AI service.",
-  matches: [
-    {
-      problem: "A request is short or vague and the draft is generic",
-      solution: "Use Role + Task + Context + Constraints + Format",
-    },
-    {
-      problem: "A draft may be inaccurate or the wrong reading level",
-      solution: "Apply the 5-point review checklist",
-    },
-    {
-      problem: "A prompt includes a student's name or grades",
-      solution: "Use a general description and leave personal information out",
-    },
-  ],
-  modules: projected,
-};
+  durationLabel: "~2 hours total",
+  includeOnboarding: true,
+  matches: CHALLENGE_MATCHES,
+  quizzes: QUIZZES,
+});
+
+export const ethicsCourse: Course = projectCourse((ethicsFile as unknown as SourceCourse).course, {
+  heroEyebrow: "Practical guidance for non-technical teachers",
+  includeOnboarding: false,
+  matches: ETHICS_MATCHES,
+  quizzes: {},
+});
+
+export const catalog = [course, ethicsCourse];
+
+export function courseById(id: string): Course {
+  return catalog.find((item) => item.id === id) ?? course;
+}
 
 export const MODULE_TONES = [
   "bg-blue-50 text-brand",

@@ -1,8 +1,8 @@
 # Classwise Teacher Learning Hub
 
-A self-paced course for educators: **Solving Common Teacher Challenges with AI**. Seven topic modules cover prompting, tool interfaces, output quality, workflow, accessibility, privacy, and lasting habits. An onboarding lab lets teachers practice with simulated chat tools and a lesson agent. Nothing typed in the lab is sent to an AI service. Progress stays in this browser.
+Two self-paced courses for educators. **Solving Common Teacher Challenges with AI** has seven topic modules on prompting, tool interfaces, output quality, workflow, accessibility, privacy, and lasting habits, plus an onboarding lab with simulated chat tools and a lesson agent. **AI Ethics in Education: A Simple Guide for Teachers** is a shorter guide of classroom situations: privacy, honesty, fairness, access, classroom rules, and daily habits. Each situation has four choices and an explanation. Nothing typed in the lab is sent to an AI service. Each course keeps its own progress in this browser.
 
-The course content lives in `data/course.json`. Each module’s steps, pain point, and examples come from that file.
+Course content lives in `data/course.json` and `data/ai-ethics.json`. Each module’s steps, pain point, and examples come from those files.
 
 ## Run locally
 
@@ -36,4 +36,4 @@ Then open [http://localhost:3000](http://localhost:3000). Stop the stack with `d
 
 ## Course shape
 
-Each module follows the steps in its `detailedProcess`, then a practice lab and a three-question knowledge check. A module is complete when every step is marked done and the quiz has a score. The onboarding lab is complete when all four practice badges are earned. The first visit opens partway through the course, matching the learning-hub design, and later progress replaces that preview in `localStorage` under `classwise-learning-hub:v1`.
+Each module follows the steps in its `detailedProcess`, then a practice lab and a three-question knowledge check. A module is complete when every step is marked done and the quiz has a score. The challenges course also counts the onboarding lab, which is complete when all four practice badges are earned. The ethics guide does not include that lab. The first visit opens the challenges course partway through, matching the learning-hub design. Later progress for both courses is stored in `localStorage` under `classwise-learning-hub:v1`. Choose **All courses** to switch.

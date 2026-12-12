@@ -3,10 +3,18 @@
 import { useState } from "react";
 import { Icon } from "@/components/icon";
 import { padPanel, primary, secondary, Toggle } from "@/components/hub-ui";
-import { course, type CourseModule } from "@/lib/course";
+import type { CourseModule } from "@/lib/course";
 import { buildPrompt, matchFeedback, placeSolution } from "@/lib/prompts";
 
-export function PracticePanel({ module, onQuiz }: { module: CourseModule; onQuiz: () => void }) {
+export function PracticePanel({
+  module,
+  matches,
+  onQuiz,
+}: {
+  module: CourseModule;
+  matches: { problem: string; solution: string }[];
+  onQuiz: () => void;
+}) {
   const [mode, setMode] = useState(0);
   const [fields, setFields] = useState(["", "", ""]);
   const [tips, setTips] = useState(true);
@@ -18,7 +26,7 @@ export function PracticePanel({ module, onQuiz }: { module: CourseModule; onQuiz
   const order = [2, 0, 1];
 
   function place(slot: number, value: number) {
-    const next = placeSolution(placements, slot, value, course.matches.length);
+    const next = placeSolution(placements, slot, value, matches.length);
     if (!next) return;
     setPlacements(next);
     setPicked(null);
@@ -83,20 +91,20 @@ export function PracticePanel({ module, onQuiz }: { module: CourseModule; onQuiz
           <div className="mt-4 flex flex-wrap gap-2">
             {order.map((index) => (
               <button
-                key={course.matches[index].solution}
+                key={matches[index].solution}
                 draggable
                 onDragStart={(event) => event.dataTransfer.setData("text/plain", String(index))}
                 aria-pressed={picked === index}
                 onClick={() => setPicked(picked === index ? null : index)}
                 className={picked === index ? primary : secondary}
               >
-                {course.matches[index].solution}
+                {matches[index].solution}
                 {Object.values(placements).includes(index) && <Icon name="check" size={15} />}
               </button>
             ))}
           </div>
           <div className="my-4 grid gap-3 xl:grid-cols-3">
-            {course.matches.map((match, index) => (
+            {matches.map((match, index) => (
               <button
                 key={match.problem}
                 onDragOver={(event) => event.preventDefault()}
@@ -112,13 +120,13 @@ export function PracticePanel({ module, onQuiz }: { module: CourseModule; onQuiz
               >
                 <strong className="block">{match.problem}</strong>
                 <span className="mt-2 block text-muted">
-                  {placements[index] === undefined ? "Drop or select a solution" : course.matches[placements[index]].solution}
+                  {placements[index] === undefined ? "Drop or select a solution" : matches[placements[index]].solution}
                 </span>
               </button>
             ))}
           </div>
           <div className="flex flex-wrap gap-2">
-            <button className={primary} onClick={() => setFeedback(matchFeedback(placements, course.matches.length))}>Check matches</button>
+            <button className={primary} onClick={() => setFeedback(matchFeedback(placements, matches.length))}>Check matches</button>
             <button className={secondary} onClick={() => { setPlacements({}); setPicked(null); setFeedback(""); }}>Reset</button>
           </div>
           <p className="mt-3 text-sm font-semibold" role="status">{feedback}</p>

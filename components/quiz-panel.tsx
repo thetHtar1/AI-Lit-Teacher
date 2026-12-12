@@ -48,8 +48,11 @@ export function QuizPanel({
     <section className={`${padPanel} max-w-3xl`}>
       <p className="mb-2 text-sm font-semibold text-muted">Question {state.questionIndex + 1} of {module.quiz.length}</p>
       <Bar name="Quiz question progress" value={Math.round(((state.questionIndex + 1) / module.quiz.length) * 100)} />
+      {question.scenario && (
+        <p className="mt-5 rounded-xl bg-paper p-4 text-sm leading-relaxed text-ink">{question.scenario}</p>
+      )}
       <h2 className="my-5 font-display text-2xl font-bold">{question.question}</h2>
-      <div className={`grid gap-3 ${state.questionIndex === 1 ? "sm:grid-cols-3" : ""}`} role="group" aria-label="Answer choices">
+      <div className={`grid gap-3 ${options.length === 3 && state.questionIndex === 1 ? "sm:grid-cols-3" : ""}`} role="group" aria-label="Answer choices">
         {options.map((option, index) => (
           <button
             key={option}
@@ -66,7 +69,7 @@ export function QuizPanel({
             }`}
             onClick={() => setState((current) => ({ ...current, selected: index }))}
           >
-            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-paper">{"ABC"[index]}</span>
+            <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-lg bg-paper">{"ABCDEFGHIJ"[index]}</span>
             {option}
           </button>
         ))}
