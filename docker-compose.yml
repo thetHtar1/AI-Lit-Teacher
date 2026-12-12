@@ -1,0 +1,72 @@
+name: fellow-teacher
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: fellow-teacher-web
+    container_name: fellow-teacher-web
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: "0.0.0.0"
+      NEXT_PUBLIC_MINIO_ENDPOINT: minio
+      NEXT_PUBLIC_MINIO_PORT: "9000"
+      NEXT_PUBLIC_MINIO_USE_SSL: "false"
+      NEXT_PUBLIC_MINIO_ACCESS_KEY: minioadmin
+      NEXT_PUBLIC_MINIO_SECRET_KEY: minioadmin
+      NEXT_PUBLIC_MINIO_BUCKET: teacher-toolkit-media
+    volumes:
+      # Edit JSON on the host and refresh. The container reads these files on each request.
+      - ./data:/app/data:ro
+    depends_on:
+      minio:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - toolkit
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 25s
+
+  minio:
+    image: quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z
+    container_name: fellow-teacher-minio
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    volumes:
+      - minio-data:/data
+    restart: unless-stopped
+    networks:
+      - toolkit
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+networks:
+  toolkit:
+    name: fellow-teacher-toolkit
+
+volumes:
+  minio-data:
+    name: fellow-teacher-minio-data

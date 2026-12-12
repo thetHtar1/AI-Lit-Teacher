@@ -14,8 +14,8 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
+# Python packaging used to ignore every lib/ directory. /lib is application source.
+/lib64/
 parts/
 sdist/
 var/
@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+.DS_Store
+npm-debug.log*
+yarn-error.log*

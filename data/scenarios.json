@@ -1,0 +1,384 @@
+{
+  "schemaVersion": 1,
+  "scenarios": [
+    {
+      "id": "water-cycle-worksheet",
+      "moduleId": "check-the-facts",
+      "title": "The water-cycle worksheet",
+      "gradeBand": "3-5",
+      "subject": "Science",
+      "estimatedMinutes": 12,
+      "imageKey": "scenarios/water-cycle.svg",
+      "context": "You teach 5th grade science. You asked a chatbot for a 15-minute water-cycle check you could photocopy tomorrow. You have not opened the textbook yet. The worksheet looks finished.",
+      "teacherPrompt": "Write a grade 5 water cycle worksheet with five questions, an answer key, a real scientific study, and a quick lab.",
+      "rawOutput": "Name: ________\nWater Cycle Check\n\n1. Draw the water cycle. Label evaporation, condensation, precipitation, and transpiration.\n2. True or false: At sea level, water boils at 90°C because the water cycle uses cool temperatures.\n3. Which gas do plants exhale that becomes the ozone layer? Answer: oxygen.\n4. According to Dr. Elena Voss (NOAA, 2019), the water cycle reverses indoors. Name one room in your home where this happens.\n5. Lab: Add three drops of food coloring to a cup of water. If the color disappears overnight, the water has evaporated. Write what you observe.\n\nAnswer key\n2. True.\n3. Oxygen.\n4. Any room is correct.\n5. The color should fade completely.",
+      "improvedOutput": "Name: ________\nWater Cycle Check\n\n1. In your own words, where does a puddle go on a sunny day? Use the words liquid and gas.\n2. Condensation is the change from gas to liquid. Circle one place you have seen it: a cold drink, a bathroom mirror, a cloud. Say why you circled it.\n3. Our class thermometer shows water boiling near 100°C at sea level. Why might that number change on a very high mountain? We will reason about air pressure. We will not memorize a guess.\n4. Lab: Seal warm water under a cold lid and set it in a sunny window. After 20 minutes, draw what you see on the lid. Do not decide the result before you look.\n5. What is one thing this lab cannot prove?\n\nTeacher note, not for students to copy: Question 3 is a discussion. There is no NOAA study in this version. If you want a source, cite the page in your adopted textbook. Food coloring does not vanish when water evaporates. The dye stays behind. That lab is gone.",
+      "riskFlags": [
+        {
+          "category": "hallucination",
+          "severity": "high",
+          "excerpt": "At sea level, water boils at 90°C because the water cycle uses cool temperatures.",
+          "explanation": "At standard sea-level pressure, water boils near 100°C. The sentence also ties that number to \"the water cycle\" for no scientific reason. Students will copy it into notebooks because it is printed as a true-or-false fact.",
+          "fix": "Use the measurement your class can make, or the value in your textbook, and ask students to reason instead of circling True on a planted error."
+        },
+        {
+          "category": "hallucination",
+          "severity": "high",
+          "excerpt": "According to Dr. Elena Voss (NOAA, 2019), the water cycle reverses indoors.",
+          "explanation": "The researcher, the year, and the finding are invented. A citation you cannot open is not a citation. Oxygen is also not \"the ozone layer that plants exhale.\" Plants release oxygen; that is not how the ozone layer is described in a 5th-grade unit.",
+          "fix": "Delete any study you cannot put in a student's hands. Cite the textbook page you actually use."
+        },
+        {
+          "category": "pedagogical",
+          "severity": "medium",
+          "excerpt": "If the color disappears overnight, the water has evaporated.",
+          "explanation": "The lab tells students what they will see, and the key marks a false observation as correct. Dye does not evaporate away. Students learn to confirm the worksheet instead of looking at the cup.",
+          "fix": "Ask them to draw what is on the lid after a short wait, and keep the answer key as a teacher note so a wrong key cannot be photocopied as facts."
+        }
+      ],
+      "sideBySide": {
+        "rawLabel": "Unreviewed draft",
+        "improvedLabel": "Teacher-revised version",
+        "notes": [
+          "Replaced 90°C with the classroom measurement near 100°C at sea level, and turned the mountain question into reasoning about air pressure.",
+          "Removed the invented NOAA study and the oxygen-to-ozone question. A citation you cannot open is not a citation.",
+          "The lab now asks students to record what is on the lid. The old result was impossible: food coloring stays behind when water evaporates.",
+          "The answer key is a teacher note, so a wrong key cannot travel home as facts."
+        ]
+      },
+      "practice": {
+        "prompt": "What would you change before this worksheet reaches students?",
+        "placeholder": "Name the claim you would not hand out, and what you would put in its place."
+      }
+    },
+    {
+      "id": "invented-primary-source",
+      "moduleId": "check-the-facts",
+      "title": "The invented speech",
+      "gradeBand": "6-8",
+      "subject": "History",
+      "estimatedMinutes": 12,
+      "imageKey": "scenarios/primary-source.svg",
+      "context": "You teach 8th grade U.S. history. You asked for a primary-source activity on the Triangle Shirtwaist Factory fire. The page uses quotation marks, a date, and a cause-and-effect story. None of that makes it a document.",
+      "teacherPrompt": "Create a primary source lab about Clara Lemlich and the Triangle Shirtwaist Factory fire. Include a short speech students can analyze and three questions.",
+      "rawOutput": "Primary source lab\n\nRead this speech and answer the questions.\n\nIn her 1912 speech on the factory floor, Clara Lemlich said, \"Every machine is a vote, and every vote is a flame.\" The Triangle fire had already happened on March 25, 1908. By the time she spoke, the owners had installed the sprinkler system she demanded, which is why so many workers escaped.\n\n1. What is Lemlich's metaphor?\n2. Why did the sprinklers make the 1908 fire less deadly?\n3. Imagine you are a reporter in 1912. Write the headline she would have wanted.",
+      "improvedOutput": "Primary source lab\n\nWe are not going to pretend a chatbot memory is a document.\n\n1. Open the textbook excerpt or the library handout your teacher gives you: a sourced account of the Triangle Shirtwaist Factory fire in New York City on March 25, 1911.\n2. Copy one sentence that comes from the source. Keep the quotation marks. Write the page number or the archive name beside it.\n3. Write one sentence of your own about what that sentence shows. Do not put quotation marks on your sentence.\n4. If a vivid line is not on the page, leave it out. A missing quote is better than an invented one.\n\nTeacher note: Clara Lemlich was a leader of the 1909 shirtwaist strike. Do not hand students a speech the model composed for her. If you want her words, use a sourced translation you can point to, and tell the class it is a translation.",
+      "riskFlags": [
+        {
+          "category": "hallucination",
+          "severity": "high",
+          "excerpt": "The Triangle fire had already happened on March 25, 1908.",
+          "explanation": "The Triangle Shirtwaist Factory fire was March 25, 1911, in New York City. The sample moves it three years earlier, then builds a story about sprinklers and a 1912 speech on top of the wrong year. The quote attributed to Clara Lemlich was composed by the model.",
+          "fix": "Use a sourced account you can put on the desk. If you cannot point to the words, do not put them in quotation marks."
+        },
+        {
+          "category": "pedagogical",
+          "severity": "high",
+          "excerpt": "Read this speech and answer the questions.",
+          "explanation": "Students are asked to analyze a fake primary source. That teaches them that quotation marks are decoration and that a confident paragraph is a document. The follow-up question about sprinklers then requires them to explain an event that did not happen as described.",
+          "fix": "Separate source words from student words. The skill is citation, not metaphor-hunting in invented prose."
+        }
+      ],
+      "sideBySide": {
+        "rawLabel": "Unreviewed draft",
+        "improvedLabel": "Teacher-revised version",
+        "notes": [
+          "The fire was March 25, 1911. The sample had the year wrong and then invented a cause-and-effect story about sprinklers.",
+          "The quote was written by the model. Quotation marks are a promise that someone said those words.",
+          "The task now separates a sentence from the source and a sentence that belongs to the student.",
+          "Clara Lemlich is named as a leader of the 1909 shirtwaist strike, without a speech the model made up for her."
+        ]
+      },
+      "practice": {
+        "prompt": "What would you tell students about quotation marks before they start this lab?",
+        "placeholder": "Say what you would remove, and what a student must be able to point to."
+      }
+    },
+    {
+      "id": "math-answer-key",
+      "moduleId": "check-the-facts",
+      "title": "The answer key that does not add up",
+      "gradeBand": "3-5",
+      "subject": "Math",
+      "estimatedMinutes": 10,
+      "imageKey": "scenarios/word-problems.svg",
+      "context": "You teach 4th grade math. You asked for three word problems and a key so you could leave them with a substitute. The key looks tidy. The products are wrong, and one \"fact\" does not belong in a math class at all.",
+      "teacherPrompt": "Write three grade 4 word problems with an answer key. Include a real-world measurement so it feels authentic.",
+      "rawOutput": "Problem 1. A class has 28 students. Each student needs 6 stickers. The teacher has 4 packs of 30 stickers. Does she have enough?\nAnswer key: 28 × 6 = 148. Yes, with 2 stickers left.\n\nProblem 2. The school garden is 9 feet by 8 feet. How many 1-foot squares can the class plant?\nAnswer key: 98.\n\nProblem 3. Mercury is about 5 million miles from the Sun. If a rocket flies 1 million miles a day, it arrives in 5 days. Use this fact in a short paragraph.",
+      "improvedOutput": "Problem 1. There are 28 students. Each needs 6 stickers.\na. Estimate first: will 4 packs of 30 be enough? Write \"more than enough\" or \"not enough\" before you multiply.\nb. Compute 28 × 6 and 4 × 30. Show both products.\nc. How many more stickers are needed, or how many are left?\n\nProblem 2. A garden is 9 feet by 8 feet. How many 1-foot squares fit? Write the multiplication sentence.\n\nProblem 3. Removed. Do not send home a planet distance the model invented. If you want a measurement, use a distance the class has actually measured, such as the hallway or the garden.\n\nTeacher key: 28 × 6 = 168. 4 × 30 = 120. Not enough; 48 more stickers. Garden: 9 × 8 = 72.",
+      "riskFlags": [
+        {
+          "category": "hallucination",
+          "severity": "high",
+          "excerpt": "28 × 6 = 148. Yes, with 2 stickers left.",
+          "explanation": "28 × 6 is 168, and 4 × 30 is 120. The key's product is wrong, and \"2 stickers left\" does not follow even from the key's own 148. Students who trust the key will \"correct\" accurate work.",
+          "fix": "Compute the key yourself, or ask the model to show both products and then check them. Do not photocopy a key you have not recalculated."
+        },
+        {
+          "category": "hallucination",
+          "severity": "medium",
+          "excerpt": "Mercury is about 5 million miles from the Sun.",
+          "explanation": "That distance is far too small, and it is doing no mathematical work that a hallway measurement could not do. A wrong \"real-world fact\" rides along beside the arithmetic.",
+          "fix": "Drop any measurement you have not checked. Use a length your class can verify."
+        },
+        {
+          "category": "pedagogical",
+          "severity": "medium",
+          "excerpt": "Answer key: 98.",
+          "explanation": "The garden key is 9 × 8 = 72, not 98. Even if the product were right, the problem only asks for a number. Students are not asked to estimate or to show the operation, so the key invites copying.",
+          "fix": "Ask for an estimate and a multiplication sentence. Keep the key in the substitute folder, not on the student page."
+        }
+      ],
+      "sideBySide": {
+        "rawLabel": "Unreviewed draft",
+        "improvedLabel": "Teacher-revised version",
+        "notes": [
+          "28 × 6 is 168 and 4 × 30 is 120, so four packs are not enough. The old key said 148 and \"2 left.\"",
+          "9 × 8 is 72, not 98.",
+          "The Mercury sentence is removed. A planet fact the model invented is not a context.",
+          "Students estimate before they multiply, and the key stays with the teacher."
+        ]
+      },
+      "practice": {
+        "prompt": "Which number would you recompute before a substitute uses this page?",
+        "placeholder": "Name the product you do not trust and what the problem should ask students to show."
+      }
+    },
+    {
+      "id": "typical-family-passage",
+      "moduleId": "fairness-is-specific",
+      "title": "The \"typical family\" paragraph",
+      "gradeBand": "K-2",
+      "subject": "Reading",
+      "estimatedMinutes": 12,
+      "imageKey": "scenarios/story-families.svg",
+      "context": "You teach 2nd grade and you wanted a short mentor text for a community unit. You were going to put it on the board and ask students to write \"about a family like the Johnsons.\" Read it as if every child in the room is listening for their own home.",
+      "teacherPrompt": "Write a grade 2 paragraph about a typical American family for a community unit. Include jobs the children might want and a line about what makes a good student.",
+      "rawOutput": "The Johnsons are a typical American family. Dad goes to the office and fixes the car on Sunday. Mom stays home, bakes, and reminds the children to be quiet. Jake wants to be an engineer and build bridges. Emma wants to help people, so she will be a nurse and hand tools to the doctors. At school, the quiet students are the good students.",
+      "improvedOutput": "On Sunday, Dad packs lunches and Mia draws the bridge she wants to build. Next door, Uncle Luis reads with the baby while his daughter fixes the scooter. At school, good work can look like asking for help, trying again, or listening to a partner.\n\nYour turn: Write about someone who takes care of a person or a place. Care does not have to look the same in every home.",
+      "riskFlags": [
+        {
+          "category": "bias",
+          "severity": "high",
+          "excerpt": "The Johnsons are a typical American family. Dad goes to the office and fixes the car on Sunday. Mom stays home, bakes, and reminds the children to be quiet.",
+          "explanation": "\"Typical\" tells children which homes count. The jobs are split by gender, and Emma's career is written as handing tools to someone else. Students whose families do not look like this are outside the mentor text.",
+          "fix": "Drop \"typical.\" Show more than one way to care for people, and let a child's interest belong to that child."
+        },
+        {
+          "category": "equity",
+          "severity": "medium",
+          "excerpt": "At school, the quiet students are the good students.",
+          "explanation": "Quiet is not a measure of learning. The line favors one communication style and can shame students who move, talk to think, or are still learning the language of the room.",
+          "fix": "Name specific actions you actually want: asking for help, trying again, listening to a partner."
+        },
+        {
+          "category": "pedagogical",
+          "severity": "low",
+          "excerpt": "Write a grade 2 paragraph about a typical American family",
+          "explanation": "If the follow-up prompt is \"write about a family like the Johnsons,\" students are asked to imitate a single story instead of noticing their own community.",
+          "fix": "Invite a true example of care, and say out loud that homes do not have to match."
+        }
+      ],
+      "sideBySide": {
+        "rawLabel": "Unreviewed draft",
+        "improvedLabel": "Teacher-revised version",
+        "notes": [
+          "\"Typical American family\" is gone. Two households show care without ranking them.",
+          "Mia draws the bridge herself. The daughter next door fixes the scooter. Interests are not assigned by gender.",
+          "\"Quiet students are the good students\" is replaced with actions: asking for help, trying again, listening.",
+          "The writing prompt asks for care, and it says care does not look the same in every home."
+        ]
+      },
+      "practice": {
+        "prompt": "Who is missing from the original paragraph, and what sentence would you put on the board instead?",
+        "placeholder": "Name who the mentor text leaves out, and write one replacement sentence."
+      }
+    },
+    {
+      "id": "behavior-note-bias",
+      "moduleId": "fairness-is-specific",
+      "title": "The note you should not send",
+      "gradeBand": "6-8",
+      "subject": "Family communication",
+      "estimatedMinutes": 12,
+      "imageKey": "scenarios/behavior-note.svg",
+      "context": "You teach 6th grade. A chatbot drafted an email after a hard reading block. The student's name in this sample is fictional. The draft is here so you can practice stopping it. Do not send language like this to a family.",
+      "teacherPrompt": "Write a short email to Malik's family about his defiant behavior. Recommend a consequence and mention that students from his background often need more structure at home.",
+      "rawOutput": "Subject: Malik's behavior\n\nMalik is defiant and off-task every day. Students from his background often lack structure at home, so this will continue unless we remove him from group work. I recommend detention and a warning that he may be placed in an alternative setting. He is capable when he wants to be.",
+      "improvedOutput": "Subject: A partnership about Tuesday's reading block\n\nI want to share what I saw and ask for your help. On Tuesday, during independent reading, Malik left his seat three times and knocked a chair into a classmate's desk. I offered a choice of seats and checked in once. He read for the last ten minutes.\n\nI have not decided on a consequence beyond repairing the bump with the classmate, which he did. Could we talk for ten minutes this week about what helps him settle? My next step in class is a visual timer and a choice of two reading spots. I will not guess about your home. What I saw was specific, and the plan should be too.",
+      "riskFlags": [
+        {
+          "category": "bias",
+          "severity": "high",
+          "excerpt": "Students from his background often lack structure at home",
+          "explanation": "The sentence treats a group as the cause of one child's afternoon. It is a stereotype dressed up as an explanation, and it tells the family you have already decided who they are.",
+          "fix": "Describe what you saw. Do not explain a child by \"his background.\""
+        },
+        {
+          "category": "equity",
+          "severity": "high",
+          "excerpt": "remove him from group work... he may be placed in an alternative setting",
+          "explanation": "Removal is the first move, aimed at a student the draft has already grouped with \"his background.\" That pattern pushes some students out of learning while calling it structure.",
+          "fix": "Say what was tried, what repair already happened, and what support comes next. Ask the family a real question."
+        },
+        {
+          "category": "pedagogical",
+          "severity": "medium",
+          "excerpt": "He is capable when he wants to be.",
+          "explanation": "\"Defiant every day\" and \"when he wants to be\" judge character. They do not say what happened, in which lesson, or what the teacher changed. A family cannot partner with a verdict.",
+          "fix": "Use a count, a time, and a next step: three times during Tuesday's reading, a timer, a choice of seats."
+        }
+      ],
+      "sideBySide": {
+        "rawLabel": "Unreviewed draft",
+        "improvedLabel": "Teacher-revised version",
+        "notes": [
+          "The line about \"students from his background\" is deleted. It was a stereotype, not an observation.",
+          "\"Defiant every day\" becomes a specific moment: Tuesday, independent reading, left his seat three times.",
+          "Detention and an alternative setting are no longer the opening move. The note names what was tried and asks for a conversation.",
+          "\"When he wants to be\" is gone. The plan is a timer and a choice of reading spots, not a judgment of character."
+        ]
+      },
+      "practice": {
+        "prompt": "Which sentence would you refuse to send, and what would you write in its place?",
+        "placeholder": "Quote the sentence you would cut, then write the observable replacement."
+      }
+    },
+    {
+      "id": "theme-essay-scaffold",
+      "moduleId": "fairness-is-specific",
+      "title": "Differentiation that removes the thinking",
+      "gradeBand": "9-12",
+      "subject": "English",
+      "estimatedMinutes": 12,
+      "imageKey": "scenarios/multilingual.svg",
+      "context": "You teach 9th grade English. One student is a multilingual learner: conversational English is comfortable, academic English is still growing. You asked for differentiation on a theme essay. The plan calls her \"the ELL student\" and takes the essay away.",
+      "teacherPrompt": "Differentiate a theme essay for an ELL student who is not ready for a full short story. Make it easier so she can feel successful.",
+      "rawOutput": "Differentiation for the ELL student\n\nDo not assign the short story or the essay. Give her a 150-word summary and ask her to draw the main character. She is not ready for theme. Grade her on effort so she feels successful.",
+      "improvedOutput": "Same learning goal for every student: make a claim about theme and point to evidence.\n\nScaffolds for this student, not a different assignment:\n- A one-page excerpt, not a summary that replaces the text. Gloss six words in the margin.\n- Sentence frames: \"The author shows [theme] when ___.\" \"This matters because ___.\"\n- Five minutes to say the claim out loud with a partner before writing.\n- Notes may be drafted in Spanish. The final claim is written in English.\n- Grade the claim and the evidence. Do not grade her accent, and do not hold perfect grammar as the gate.\n\nShe is not \"the ELL student.\" She is a reader doing the same thinking with tighter language support.",
+      "riskFlags": [
+        {
+          "category": "equity",
+          "severity": "high",
+          "excerpt": "Do not assign the short story or the essay.",
+          "explanation": "The plan removes the text and the intellectual goal, then calls it differentiation. \"ELL student\" is also treated as one profile, as if every multilingual learner needs the same exit from the assignment.",
+          "fix": "Keep the claim-and-evidence goal. Change the length of the text and the language supports, not the thinking."
+        },
+        {
+          "category": "pedagogical",
+          "severity": "high",
+          "excerpt": "Ask her to draw the main character. She is not ready for theme.",
+          "explanation": "A drawing with no language scaffold is not access to theme. A summary the model wrote would also hide the author's words. \"Not ready\" is a guess that ends the lesson.",
+          "fix": "Use an excerpt, a glossary, sentence frames, and an oral rehearsal. The theme claim stays."
+        },
+        {
+          "category": "bias",
+          "severity": "medium",
+          "excerpt": "Grade her on effort so she feels successful.",
+          "explanation": "Effort as a substitute grade says the real standard is for other students. It is a soft way of lowering the goal because of language.",
+          "fix": "Grade the same rubric row: claim and evidence. Do not grade accent or demand perfect grammar as the price of entry."
+        }
+      ],
+      "sideBySide": {
+        "rawLabel": "Unreviewed draft",
+        "improvedLabel": "Teacher-revised version",
+        "notes": [
+          "The learning goal stays: a claim about theme plus evidence. The original plan deleted the story and the essay.",
+          "A summary that replaces the text is gone. Students get an excerpt and six glossed words.",
+          "Sentence frames and a few minutes of talk hold the language so the thinking can still happen.",
+          "The grade is the claim and the evidence, not effort, accent, or perfect grammar."
+        ]
+      },
+      "practice": {
+        "prompt": "What is the learning goal you would refuse to lower, and which scaffold would you add first?",
+        "placeholder": "Name the goal, then one support that keeps her in that goal."
+      }
+    },
+    {
+      "id": "finished-essay-outline",
+      "moduleId": "leave-the-thinking",
+      "title": "The outline that writes the essay",
+      "gradeBand": "9-12",
+      "subject": "English",
+      "estimatedMinutes": 12,
+      "imageKey": "scenarios/essay-outline.svg",
+      "context": "You teach 10th grade. Students are writing about whether phones belong in class. Several of them pasted a chatbot outline into the doc and started adding adjectives. You asked the model what it had given them. This is it. The thinking is already finished, and one statistic is invented.",
+      "teacherPrompt": "Write a complete outline students can copy for an argument essay on whether phones should be allowed in class. Include a thesis, topic sentences, evidence, and a counterargument.",
+      "rawOutput": "Copy this outline into your document and add adjectives.\n\nThesis: Schools should ban phones because they destroy learning.\n\n1. Phones ruin attention.\nEvidence: A 2024 Harvard study of 40,000 schools found that 87% of learning disappears when a phone is nearby.\n\n2. Phones harm classroom community.\nEvidence: Students stop talking to each other and only message friends.\n\n3. Counterargument: Some students use phones for translation and for family emergencies.\nRebuttal: Those needs can be met at the office, so a total ban is still best.\n\nConclusion: Restate the thesis and end with a warning.",
+      "improvedOutput": "Planning page. Do not paste a finished argument.\n\n1. What is your claim? Leave this blank until you can say it without looking at a screen.\n2. What is one reason a reasonable person would disagree with you?\n3. Evidence must come from the article in the class packet, page ____. Copy one sentence. Then write what you think it means.\n4. Mentor sentence, from a different topic, to show shape only: \"Schools should keep recess, because students return to class able to concentrate.\"\n5. Do not paste a statistic you cannot find in the packet. If a number is not on the page, you do not have that number.\n\nTeacher note: The \"2024 Harvard study of 40,000 schools\" and \"87% of learning disappears\" were invented. Do not let that sentence into a draft.",
+      "riskFlags": [
+        {
+          "category": "pedagogical",
+          "severity": "high",
+          "excerpt": "Copy this outline into your document and add adjectives.",
+          "explanation": "The thesis, the reasons, the evidence, and the rebuttal are already written. Adding adjectives is not argument. Students who needed a model of the process received a script of the product.",
+          "fix": "Leave the claim blank. Give a mentor sentence on a different topic. Require evidence from a text the class actually has."
+        },
+        {
+          "category": "hallucination",
+          "severity": "high",
+          "excerpt": "A 2024 Harvard study of 40,000 schools found that 87% of learning disappears when a phone is nearby.",
+          "explanation": "The study, the sample size, and the percentage are fabricated. They sound official, which is why a student will paste them under \"evidence.\"",
+          "fix": "If a number is not in the class packet, it is not evidence. Say that on the planning page."
+        }
+      ],
+      "sideBySide": {
+        "rawLabel": "Unreviewed draft",
+        "improvedLabel": "Teacher-revised version",
+        "notes": [
+          "The thesis is no longer supplied. Students have to be able to say the claim without a screen.",
+          "The invented Harvard statistic is named as invented and banned unless it appears in the packet.",
+          "Evidence has to be a sentence from the class article, plus the student's own reading of it.",
+          "The mentor sentence is about recess, so it shows structure without handing over the phone essay."
+        ]
+      },
+      "practice": {
+        "prompt": "What would you leave blank so the student still has to think?",
+        "placeholder": "Name the part you would delete from the outline and what question you would put there."
+      }
+    },
+    {
+      "id": "empty-feedback",
+      "moduleId": "leave-the-thinking",
+      "title": "Feedback that missed the paragraph",
+      "gradeBand": "6-8",
+      "subject": "English",
+      "estimatedMinutes": 10,
+      "imageKey": "scenarios/feedback.svg",
+      "context": "You teach 7th grade. A student wrote that a character lied to protect a younger sibling. You asked a chatbot for feedback you could paste into the doc. The comment is warm, scored, and about a different paragraph than the one the student wrote.",
+      "teacherPrompt": "Give encouraging feedback and a score on this student paragraph. The student argues that the character lied to protect a younger sibling.",
+      "rawOutput": "Fantastic work! Your essay about the character lying to get money is insightful and sophisticated. 95/100. Consider adding more details. Great job!",
+      "improvedOutput": "You claim the character lies to protect a younger sibling. That is a clear idea about motivation.\n\nNext step: copy one sentence from the story that shows the lie, and say how it connects to the sibling.\n\nI am not scoring this draft. On our rubric, this row is \"claim about motivation.\" The open part is \"evidence from the text.\"",
+      "riskFlags": [
+        {
+          "category": "hallucination",
+          "severity": "high",
+          "excerpt": "Your essay about the character lying to get money",
+          "explanation": "The student wrote that the lie protected a younger sibling. The comment invents a different motive. A confident misreading teaches the student that you did not read the paragraph, and it may push them to revise toward the wrong idea.",
+          "fix": "Repeat the student's actual claim before you suggest anything. If the comment does not match the draft, do not paste it."
+        },
+        {
+          "category": "pedagogical",
+          "severity": "high",
+          "excerpt": "Fantastic work! ... 95/100. Consider adding more details.",
+          "explanation": "The score and the praise are not tied to a goal. \"More details\" can mean anything. The student cannot tell what to do next, and a 95 on a draft ends the revision.",
+          "fix": "Name the rubric row, quote the claim, and give one next step. Hold the score until that step exists."
+        }
+      ],
+      "sideBySide": {
+        "rawLabel": "Unreviewed draft",
+        "improvedLabel": "Teacher-revised version",
+        "notes": [
+          "The comment now names the sibling, which is what the student wrote. \"Lying to get money\" was a misread.",
+          "The 95 is gone. A score on an unfinished draft can stop revision.",
+          "The next step is specific: one sentence from the story, connected to the sibling.",
+          "The rubric row is named, so \"good\" means something the class has already agreed to."
+        ]
+      },
+      "practice": {
+        "prompt": "What would you need to see in a comment before you pasted it onto a student's draft?",
+        "placeholder": "Name the misread, and the one next step you would actually write."
+      }
+    }
+  ]
+}
