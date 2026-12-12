@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <rect width="800" height="480" fill="#F3EBDD"/>
+  <circle cx="690" cy="70" r="120" fill="#2C4C7C" fill-opacity="0.12"/>
+  <circle cx="70" cy="430" r="80" fill="#1C2430" fill-opacity="0.04"/>
+  
+    <rect x="80" y="70" width="280" height="340" rx="22" fill="#FFFCF7" stroke="#E2D8C8" stroke-width="2"/>
+    <rect x="112" y="120" width="150" height="8" rx="4" fill="#1C2430" fill-opacity="0.2"/>
+    <rect x="112" y="156" width="190" height="8" rx="4" fill="#1C2430" fill-opacity="0.15"/>
+    <rect x="112" y="192" width="170" height="8" rx="4" fill="#1C2430" fill-opacity="0.15"/>
+    <rect x="112" y="228" width="180" height="8" rx="4" fill="#1C2430" fill-opacity="0.15"/>
+    <path d="M120 300 h150" stroke="#9C4329" stroke-width="4" stroke-linecap="round"/>
+    <path d="M250 280 l24 40" stroke="#9C4329" stroke-width="4" stroke-linecap="round"/>
+    <rect x="420" y="90" width="290" height="300" rx="22" fill="#FFFCF7" stroke="#E2D8C8" stroke-width="2"/>
+    <rect x="456" y="140" width="210" height="36" rx="8" fill="none" stroke="#2C4C7C" stroke-width="3"/>
+    <rect x="456" y="196" width="210" height="36" rx="8" fill="none" stroke="#2C4C7C" stroke-width="3"/>
+    <rect x="456" y="252" width="210" height="36" rx="8" fill="none" stroke="#1F6A4A" stroke-width="3"/>
+    <path d="M612 264 l10 12 20-24" stroke="#1F6A4A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="468" y="164" fill="#2C4C7C" font-family="Georgia, serif" font-size="16">Claim</text>
+    <text x="468" y="220" fill="#2C4C7C" font-family="Georgia, serif" font-size="16">Evidence</text>
+  
+</svg>

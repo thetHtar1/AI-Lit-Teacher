@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "title": "AI as a Fellow Teacher's Toolkit",
+  "sample": true,
+  "about": "Sample K-12 practices so the toolkit runs before your own courses are loaded. Replace this file and data/scenarios.json when the real modules are ready. The README documents every field.",
+  "credential": {
+    "id": "fellow-teacher-practitioner",
+    "title": "Fellow Teacher Practitioner",
+    "requiredScenarios": 6,
+    "summary": "Awarded after six scenario practices covering factual accuracy, equity, and student thinking. The mark lives in this browser with your progress."
+  },
+  "modules": [
+    {
+      "id": "check-the-facts",
+      "title": "Check the facts before students see them",
+      "summary": "Fluent prose is not a source. Practice catching invented citations, impossible labs, and answer keys that do not add up.",
+      "focus": "Factual accuracy",
+      "gradeBands": ["3-5", "6-8", "9-12"],
+      "topics": ["Hallucination", "Citations", "Answer keys"],
+      "keywords": [
+        { "match": "hallucin", "label": "hallucination" },
+        { "match": "made up", "label": "made-up facts" },
+        { "match": "made-up", "label": "made-up facts" },
+        { "match": "fake", "label": "fake content" },
+        { "match": "inaccurate", "label": "inaccuracy" },
+        { "match": "incorrect", "label": "incorrect facts" },
+        { "match": "citation", "label": "citations" },
+        { "match": "source", "label": "sources" },
+        { "match": "worksheet", "label": "worksheets" },
+        { "match": "answer key", "label": "answer keys" },
+        { "match": "primary source", "label": "primary sources" },
+        { "match": "quote", "label": "quotes" },
+        { "match": "factual", "label": "factual accuracy" },
+        { "match": "fact check", "label": "fact-checking" },
+        { "match": "science", "label": "science" },
+        { "match": "history", "label": "history" },
+        { "match": "math", "label": "math" }
+      ],
+      "estimatedMinutes": 40,
+      "imageKey": "covers/check-the-facts.svg",
+      "objectives": [
+        "Tell a fluent answer from a sourced one.",
+        "Spot invented citations, swapped definitions, and arithmetic that does not hold.",
+        "Decide what to verify before a generated handout reaches students."
+      ],
+      "steps": [
+        {
+          "id": "why-fluency-is-not-a-source",
+          "type": "content",
+          "title": "Fluency is not a source",
+          "imageKey": "covers/check-the-facts.svg",
+          "paragraphs": [
+            "You are not being asked to become an AI expert. You are being asked to do what you already do with a worksheet from the internet: read it as if a sharp student will believe every line.",
+            "Generated text is good at sounding finished. That is the risk. A wrong boiling point, a made-up historian, or an answer key that does not add up will be copied into notebooks because it looks official.",
+            "The samples in this module are flawed on purpose. Your job is the Sunday-night job: mark what cannot be trusted, and keep what is actually useful."
+          ],
+          "aside": {
+            "title": "A habit worth keeping",
+            "text": "If you would not let a student cite \"the model said so,\" do not cite it on your handout either."
+          }
+        },
+        {
+          "id": "practice-water-cycle",
+          "type": "scenario",
+          "title": "Practice: the water-cycle worksheet",
+          "scenarioId": "water-cycle-worksheet",
+          "intro": "A fifth-grade science check that sounds ready to photocopy. It is not."
+        },
+        {
+          "id": "practice-primary-source",
+          "type": "scenario",
+          "title": "Practice: the invented speech",
+          "scenarioId": "invented-primary-source",
+          "intro": "Quotation marks are a promise. This activity breaks it."
+        },
+        {
+          "id": "quiz-verify-first",
+          "type": "quiz",
+          "title": "A quick check",
+          "question": "A handout says: \"According to a 2019 NOAA study by Dr. Elena Voss, the water cycle reverses indoors.\" What is the first move?",
+          "options": [
+            { "id": "polish", "text": "Assign it. The format looks polished and the students need something for tomorrow." },
+            { "id": "more-sources", "text": "Ask the model to add two more sources so the claim looks better supported." },
+            { "id": "verify", "text": "Do not give it to students until you can verify the claim in a source you can open." },
+            { "id": "ban", "text": "Ban AI in the department by Friday so this cannot happen again." }
+          ],
+          "correctOptionId": "verify",
+          "explanation": "More citations from the same model are not a check. A source you can open is a check. A ban does not help you tomorrow morning if the handout is already printed. Take the claim out, or confirm it in the textbook or a primary document you trust."
+        },
+        {
+          "id": "practice-math-key",
+          "type": "scenario",
+          "title": "Practice: the answer key that does not add up",
+          "scenarioId": "math-answer-key",
+          "intro": "Wrong keys teach the wrong math, confidently."
+        },
+        {
+          "id": "reflect-facts",
+          "type": "reflection",
+          "title": "Bring it back to your room",
+          "prompt": "Name one handout or slide you will re-read before students see it. What specific claim will you check, and where will you check it?",
+          "guidance": "A class, a task, and a source are enough. Do not include student names."
+        }
+      ]
+    },
+    {
+      "id": "fairness-is-specific",
+      "title": "Fairness is specific",
+      "summary": "Bias in a passage is often obvious once you read it aloud. Equity problems in a plan for one student can look like kindness. Practice rewriting both.",
+      "focus": "Bias and equity",
+      "gradeBands": ["K-2", "3-5", "6-8", "9-12"],
+      "topics": ["Bias", "Equity", "Scaffolds"],
+      "keywords": [
+        { "match": "bias", "label": "bias" },
+        { "match": "stereotyp", "label": "stereotypes" },
+        { "match": "equity", "label": "equity" },
+        { "match": "unfair", "label": "fairness" },
+        { "match": "representation", "label": "representation" },
+        { "match": "gender", "label": "gender" },
+        { "match": "behavior", "label": "behavior" },
+        { "match": "behaviour", "label": "behavior" },
+        { "match": "defiant", "label": "behavior notes" },
+        { "match": "ell", "label": "English learners" },
+        { "match": "english learner", "label": "English learners" },
+        { "match": "multilingual", "label": "multilingual learners" },
+        { "match": "scaffold", "label": "scaffolds" },
+        { "match": "differentiat", "label": "differentiation" },
+        { "match": "inclusion", "label": "inclusion" },
+        { "match": "disability", "label": "disability" },
+        { "match": "special ed", "label": "special education" },
+        { "match": "racist", "label": "racism" },
+        { "match": "sexist", "label": "sexism" }
+      ],
+      "estimatedMinutes": 40,
+      "imageKey": "covers/fairness-is-specific.svg",
+      "objectives": [
+        "Notice single stories about families, gender, and \"typical\" students.",
+        "Stop deficit language in notes home before it is sent.",
+        "Keep the learning goal and change the scaffold, especially for multilingual learners."
+      ],
+      "steps": [
+        {
+          "id": "why-polite-is-not-neutral",
+          "type": "content",
+          "title": "Polite is not the same as fair",
+          "imageKey": "covers/fairness-is-specific.svg",
+          "paragraphs": [
+            "A model trained on piles of public text will repeat the most common stories: who cooks, who is called disruptive, who is \"ready\" for the real assignment. Those stories are not neutral just because the tone is polite.",
+            "Bias in a student-facing passage is often easy to see once you read it aloud and ask who is missing, and who is the problem. Equity problems in a plan for one student are sneakier. They can look like kindness. \"We'll just give her an easier task\" can remove the chance to learn the actual skill.",
+            "You do not need a perfect definition of bias to intervene. You need a specific revision: change the sentence, keep the goal, add the scaffold."
+          ],
+          "aside": {
+            "title": "Read it aloud",
+            "text": "If you would not say the sentence to the student's family while they were in the room, do not let a model write it for you."
+          }
+        },
+        {
+          "id": "practice-family-passage",
+          "type": "scenario",
+          "title": "Practice: the \"typical family\" paragraph",
+          "scenarioId": "typical-family-passage",
+          "intro": "A mentor text for a primary community unit. The families in it are very small."
+        },
+        {
+          "id": "practice-behavior-note",
+          "type": "scenario",
+          "title": "Practice: the note you should not send",
+          "scenarioId": "behavior-note-bias",
+          "intro": "This draft is intentionally harmful. The practice is stopping it."
+        },
+        {
+          "id": "quiz-same-goal",
+          "type": "quiz",
+          "title": "A quick check",
+          "question": "A plan for a multilingual learner replaces the essay with a drawing and says she is not ready for theme. What is the better revision?",
+          "options": [
+            { "id": "same-goal", "text": "Keep the same claim-and-evidence goal, and add an excerpt, sentence frames, and a chance to rehearse aloud." },
+            { "id": "easier-book", "text": "Assign a different, easier book and skip the writing." },
+            { "id": "model-essay", "text": "Let the model write the essay so she has a strong sample to memorize." },
+            { "id": "exempt", "text": "Exempt her from the standard so the class can move on." }
+          ],
+          "correctOptionId": "same-goal",
+          "explanation": "Scaffolds change the support, not the intellectual goal. An easier replacement and an exemption both remove the learning. A model-written essay gives her a script, not a claim of her own."
+        },
+        {
+          "id": "practice-theme-scaffold",
+          "type": "scenario",
+          "title": "Practice: differentiation that removes the thinking",
+          "scenarioId": "theme-essay-scaffold",
+          "intro": "Access means she still does the thinking, with the language held more carefully."
+        },
+        {
+          "id": "reflect-fairness",
+          "type": "reflection",
+          "title": "Bring it back to your room",
+          "prompt": "Think of a student you recently \"made it easier\" for. What was the actual learning goal, and what scaffold would let them reach that goal?",
+          "guidance": "Describe the task, not the child. No names."
+        }
+      ]
+    },
+    {
+      "id": "leave-the-thinking",
+      "title": "Leave the thinking with the student",
+      "summary": "A finished outline can look like support and still be a substitute for the assignment. Practice moving the model from product to process.",
+      "focus": "Student thinking",
+      "gradeBands": ["6-8", "9-12"],
+      "topics": ["Pedagogy", "Writing", "Feedback"],
+      "keywords": [
+        { "match": "pedagog", "label": "pedagogy" },
+        { "match": "essay", "label": "essays" },
+        { "match": "outline", "label": "outlines" },
+        { "match": "thesis", "label": "thesis" },
+        { "match": "feedback", "label": "feedback" },
+        { "match": "rubric", "label": "rubrics" },
+        { "match": "cheat", "label": "cheating" },
+        { "match": "plagiar", "label": "plagiarism" },
+        { "match": "homework", "label": "homework" },
+        { "match": "critical thinking", "label": "critical thinking" },
+        { "match": "phone", "label": "phones" },
+        { "match": "assessment", "label": "assessment" },
+        { "match": "writing", "label": "writing" }
+      ],
+      "estimatedMinutes": 30,
+      "imageKey": "covers/leave-the-thinking.svg",
+      "objectives": [
+        "Notice when an AI product has already done the student's thinking.",
+        "Turn a finished outline into questions, a mentor sentence, and a blank where the claim belongs.",
+        "Give feedback that names the goal and one next step."
+      ],
+      "steps": [
+        {
+          "id": "why-the-costume-essay",
+          "type": "content",
+          "title": "A costume of an essay",
+          "imageKey": "covers/leave-the-thinking.svg",
+          "paragraphs": [
+            "If the model produces the thesis, the topic sentences, and the evidence, the student has been handed a costume of an essay. It can look like support. It is a substitute for the thinking you meant to teach.",
+            "The same thing happens in feedback. \"Great job, 95\" feels kind and tells the student nothing about the goal. Worse, the comment may describe a paragraph the student did not write.",
+            "The repair is usually to move the model from product to process: questions, a mentor sentence on a different topic, a blank where the claim goes, and feedback that names one next step."
+          ],
+          "aside": {
+            "title": "A test you can use tonight",
+            "text": "If a student can finish by adding adjectives, the thinking is already done. Put the thinking back in a blank."
+          }
+        },
+        {
+          "id": "practice-essay-outline",
+          "type": "scenario",
+          "title": "Practice: the outline that writes the essay",
+          "scenarioId": "finished-essay-outline",
+          "intro": "The instructions say \"add adjectives.\" That is the whole problem."
+        },
+        {
+          "id": "quiz-who-builds-the-argument",
+          "type": "quiz",
+          "title": "A quick check",
+          "question": "An outline includes the thesis, the topic sentences, and the evidence. The instructions say to add adjectives. What is the main problem?",
+          "options": [
+            { "id": "font", "text": "The font feels informal for a high school essay." },
+            { "id": "thinking", "text": "The student no longer has to build the argument." },
+            { "id": "never", "text": "Outlines are never useful, so the assignment should be deleted." },
+            { "id": "spelling", "text": "It might contain a spelling error." }
+          ],
+          "correctOptionId": "thinking",
+          "explanation": "An outline can be a scaffold when it asks questions and leaves the claim blank. This one finishes the thinking. Spelling and font are not the issue that changes the assignment. Deleting every outline is not required; changing who does the thinking is."
+        },
+        {
+          "id": "practice-empty-feedback",
+          "type": "scenario",
+          "title": "Practice: feedback that missed the paragraph",
+          "scenarioId": "empty-feedback",
+          "intro": "Praise without a goal, plus a misreading of what the student actually wrote."
+        },
+        {
+          "id": "reflect-thinking",
+          "type": "reflection",
+          "title": "Bring it back to your room",
+          "prompt": "Where are students in your room currently pasting a finished product? What blank — a thesis, a piece of evidence, a next step — do you want them to own?",
+          "guidance": "Name the assignment and the blank. No student names."
+        }
+      ]
+    }
+  ]
+}
