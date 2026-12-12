@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { course } from "@/lib/course";
+import { course, ethicsCourse } from "@/lib/course";
 import {
   courseSnapshot,
   earnBadge,
+  emptyProgress,
   isModuleComplete,
+  loadHub,
   loadProgress,
   markLessonComplete,
   moduleChecklist,
@@ -90,5 +92,27 @@ describe("course progress", () => {
       resume: [2, 1],
       badges: [0, 1],
     });
+  });
+
+  it("keeps each course's progress separate and does not count onboarding for the ethics guide", () => {
+    const ethicsCounts = ethicsCourse.modules.map((module) => module.lessons.length);
+    const opening = courseSnapshot(emptyProgress(), ethicsCounts, { includeOnboarding: false });
+    expect(opening).toMatchObject({ total: 7, totalDone: 0, percent: 0, currentModule: 0, currentLesson: 0 });
+    const specs = [
+      { id: course.id, lessonCounts, opening: previewProgress },
+      { id: ethicsCourse.id, lessonCounts: ethicsCounts, opening: emptyProgress() },
+    ];
+    const fromV1 = loadHub(JSON.stringify(previewProgress), specs);
+    expect(fromV1[course.id].doneLessons).toEqual(previewProgress.doneLessons);
+    expect(fromV1[ethicsCourse.id]).toEqual(emptyProgress());
+    const fromV2 = loadHub(JSON.stringify({
+      version: 2,
+      courses: {
+        [ethicsCourse.id]: { version: 1, doneLessons: ["0-0"], scores: {}, resume: [0, 1], badges: [] },
+      },
+    }), specs);
+    expect(fromV2[course.id]).toEqual(previewProgress);
+    expect(fromV2[ethicsCourse.id].doneLessons).toEqual(["0-0"]);
+    expect(fromV2[ethicsCourse.id].resume).toEqual([0, 1]);
   });
 });

@@ -51,13 +51,22 @@ export function isModuleComplete(progress: Progress, moduleIndex: number, lesson
   return pendingLesson(progress, moduleIndex, lessonCount) === -1 && progress.scores[String(moduleIndex)] !== undefined;
 }
 
-export function courseSnapshot(progress: Progress, lessonCounts: number[]): CourseSnapshot {
+export function emptyProgress(): Progress {
+  return { version: 1, doneLessons: [], scores: {}, resume: [0, 0], badges: [] };
+}
+
+export function courseSnapshot(
+  progress: Progress,
+  lessonCounts: number[],
+  options?: { includeOnboarding?: boolean },
+): CourseSnapshot {
   const moduleCount = lessonCounts.length;
+  const includeOnboarding = options?.includeOnboarding !== false;
   const completed = (moduleIndex: number) => isModuleComplete(progress, moduleIndex, lessonCounts[moduleIndex] ?? 0);
   const completedModules = lessonCounts.filter((_, index) => completed(index)).length;
   const onboardingDone = progress.badges.length >= ONBOARDING_BADGE_COUNT;
-  const total = moduleCount + 1;
-  const totalDone = completedModules + Number(onboardingDone);
+  const total = moduleCount + (includeOnboarding ? 1 : 0);
+  const totalDone = completedModules + (includeOnboarding ? Number(onboardingDone) : 0);
   const resumeModule = progress.resume[0];
   const firstOpen = lessonCounts.findIndex((_, index) => !completed(index));
   const currentModule = completed(resumeModule)
@@ -181,4 +190,34 @@ export function loadProgress(raw: string | null, counts: number[]): Progress {
   } catch {
     return previewProgress;
   }
+}
+
+export type HubSpec = {
+  id: string;
+  lessonCounts: number[];
+  opening: Progress;
+};
+
+export function loadHub(raw: string | null, specs: HubSpec[]): Record<string, Progress> {
+  const hub = Object.fromEntries(specs.map((spec) => [spec.id, spec.opening]));
+  if (!raw) return hub;
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return hub;
+  }
+  if (!isRecord(parsed)) return hub;
+  if (parsed.version === 1 && Array.isArray(parsed.doneLessons) && specs[0]) {
+    const clean = sanitizeProgress(parsed, specs[0].lessonCounts);
+    if (clean) hub[specs[0].id] = clean;
+    return hub;
+  }
+  if (parsed.version === 2 && isRecord(parsed.courses)) {
+    for (const spec of specs) {
+      const clean = sanitizeProgress(parsed.courses[spec.id], spec.lessonCounts);
+      if (clean) hub[spec.id] = clean;
+    }
+  }
+  return hub;
 }

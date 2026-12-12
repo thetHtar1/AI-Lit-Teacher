@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { course } from "@/lib/course";
+import { course, ethicsCourse } from "@/lib/course";
 import { initialQuizState, quizButtonLabel, quizChoiceIsCorrect, quizOptions, submitQuizStep, type QuizState } from "@/lib/quiz";
 
 const questions = course.modules[0].quiz;
@@ -45,5 +45,16 @@ describe("module quiz", () => {
     }
     expect(state.score).toBe(100);
     expect(state.points).toBe(3);
+  });
+
+  it("rotates four scenario choices without dropping the correct answer", () => {
+    const question = ethicsCourse.modules[1].quiz[0];
+    expect(question.distractors).toHaveLength(3);
+    for (let index = 0; index < 3; index += 1) {
+      const options = quizOptions(question, index);
+      expect(options).toHaveLength(4);
+      expect(new Set(options).size).toBe(4);
+      expect(options[index]).toBe(question.correct);
+    }
   });
 });

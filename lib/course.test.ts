@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { course, lessonKey, sourceCourse } from "@/lib/course";
+import { course, ethicsCourse, lessonKey, sourceCourse } from "@/lib/course";
 
 describe("course content", () => {
   it("loads the seven modules from the course JSON", () => {
@@ -45,5 +45,30 @@ describe("course content", () => {
       }
     }
     expect(lessonKey(2, 1)).toBe("2-1");
+  });
+
+  it("keeps the ethics guide as a second course of classroom situations", () => {
+    expect(ethicsCourse.id).toBe("ai-ethics-in-education-for-teachers");
+    expect(ethicsCourse.title).toBe("AI Ethics in Education: A Simple Guide for Teachers");
+    expect(ethicsCourse.subtitle).toBe("Practical guidance for non-technical teachers");
+    expect(ethicsCourse.durationLabel).toBe("18 situations");
+    expect(ethicsCourse.includeOnboarding).toBe(false);
+    expect(ethicsCourse.modules).toHaveLength(7);
+    expect(ethicsCourse.modules.map((module) => module.quiz.length)).toEqual([2, 3, 2, 3, 2, 3, 3]);
+    const privacy = ethicsCourse.modules[1];
+    expect(privacy.lessons).toEqual(["Situation 1", "Situation 2", "Situation 3"]);
+    expect(privacy.workedExample).toBe(false);
+    expect(privacy.quiz[0]).toMatchObject({
+      question: "What should you do instead?",
+      correct: "Remove all names and use general descriptions only",
+    });
+    expect(privacy.quiz[0].distractors).toHaveLength(3);
+    expect(privacy.quiz[0].scenario).toMatch(/student names/);
+    expect(privacy.quiz[1].scenario).toMatch(/Sofia who has dyslexia/);
+    expect(privacy.quiz[1].correct).toMatch(/student’s name and personal learning information/);
+    expect(privacy.quiz[1].distractors).not.toContain(privacy.quiz[1].correct);
+    expect(course.id).not.toBe(ethicsCourse.id);
+    expect(course.modules[2].quiz).toHaveLength(3);
+    expect(course.modules[2].workedExample).toBe(true);
   });
 });

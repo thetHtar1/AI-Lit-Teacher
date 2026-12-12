@@ -1,0 +1,285 @@
+{
+  "course": {
+    "id": "ai-ethics-in-education-for-teachers",
+    "title": "AI Ethics in Education: A Simple Guide for Teachers",
+    "subtitle": "Practical guidance for non-technical teachers",
+    "modules": [
+      {
+        "id": "mod-1",
+        "title": "What Is AI Ethics in Simple Words?",
+        "scenarioQuestions": [
+          {
+            "id": "s1-1",
+            "scenario": "A fellow teacher says, “AI ethics is too complicated. Only technology specialists need to worry about it.”",
+            "question": "What is the best response?",
+            "options": [
+              "Agree and avoid thinking about ethics",
+              "Explain that every teacher who uses AI should follow simple responsible practices",
+              "Say ethics only matters if the principal requires it",
+              "Suggest that teachers should stop using AI"
+            ],
+            "correctAnswer": "Explain that every teacher who uses AI should follow simple responsible practices",
+            "explanation": "Ethical AI use is the responsibility of any teacher who uses these tools."
+          },
+          {
+            "id": "s1-2",
+            "scenario": "You are new to AI tools and feel nervous about doing something wrong ethically.",
+            "question": "What is a helpful mindset?",
+            "options": [
+              "You must understand how AI works technically before using it",
+              "Following a few clear, practical rules is enough to start using AI responsibly",
+              "It is better not to use AI at all",
+              "Only experienced teachers can use AI ethically"
+            ],
+            "correctAnswer": "Following a few clear, practical rules is enough to start using AI responsibly",
+            "explanation": "Teachers do not need technical expertise to make ethical decisions."
+          }
+        ]
+      },
+      {
+        "id": "mod-2",
+        "title": "Protecting Student Privacy",
+        "scenarioQuestions": [
+          {
+            "id": "s2-1",
+            "scenario": "You want help writing comments for report cards. You copy a list that includes student names and paste it into an AI tool.",
+            "question": "What should you do instead?",
+            "options": [
+              "Continue, because you will delete the chat later",
+              "Remove all names and use general descriptions only",
+              "Use only the students’ first names",
+              "Ask students for permission first, then paste the names"
+            ],
+            "correctAnswer": "Remove all names and use general descriptions only",
+            "explanation": "Never enter identifiable student information into AI tools."
+          },
+          {
+            "id": "s2-2",
+            "scenario": "A teacher types: “Create a simpler worksheet for my student Sofia who has dyslexia and struggles with reading.”",
+            "question": "Why is this prompt a privacy concern?",
+            "options": [
+              "It is too long",
+              "It includes a student’s name and personal learning information",
+              "It asks for a worksheet",
+              "It mentions reading"
+            ],
+            "correctAnswer": "It includes a student’s name and personal learning information",
+            "explanation": "Use general language such as “for a student who needs reading support.”"
+          },
+          {
+            "id": "s2-3",
+            "scenario": "You have a student’s essay saved on your computer. You want AI to suggest improvements.",
+            "question": "What is the safest approach?",
+            "options": [
+              "Paste the full essay including the student’s name",
+              "Remove the name and any identifying details before pasting",
+              "Take a photo of the essay and upload it",
+              "Only paste the essay if you use a paid AI tool"
+            ],
+            "correctAnswer": "Remove the name and any identifying details before pasting",
+            "explanation": "Always remove identifying information before using AI."
+          }
+        ]
+      },
+      {
+        "id": "mod-3",
+        "title": "Being Honest and Transparent",
+        "scenarioQuestions": [
+          {
+            "id": "s3-1",
+            "scenario": "You used AI to generate quiz questions, then reviewed and edited them. A student asks if you created the quiz yourself.",
+            "question": "What is the most honest response?",
+            "options": [
+              "Yes, I wrote every question myself",
+              "I used an AI tool to help create the first version, then I checked and improved it",
+              "The AI made the whole quiz",
+              "Change the subject and don’t answer"
+            ],
+            "correctAnswer": "I used an AI tool to help create the first version, then I checked and improved it",
+            "explanation": "Being transparent builds trust."
+          },
+          {
+            "id": "s3-2",
+            "scenario": "Your school does not yet have an official AI policy. You use AI regularly for lesson materials.",
+            "question": "How should you handle transparency?",
+            "options": [
+              "Keep your AI use private until a policy is created",
+              "Be open with students that you sometimes use AI as a helper and always review the results",
+              "Only tell other teachers, not students",
+              "Stop using AI until the school decides"
+            ],
+            "correctAnswer": "Be open with students that you sometimes use AI as a helper and always review the results",
+            "explanation": "Transparency is good practice even without a formal policy."
+          }
+        ]
+      },
+      {
+        "id": "mod-4",
+        "title": "Checking for Fairness and Accuracy",
+        "scenarioQuestions": [
+          {
+            "id": "s4-1",
+            "scenario": "An AI-generated science text contains a factual mistake about a basic concept.",
+            "question": "What should you do before using it with students?",
+            "options": [
+              "Use it if the mistake is small",
+              "Correct the mistake yourself",
+              "Leave the mistake and explain it later",
+              "Discard the entire text"
+            ],
+            "correctAnswer": "Correct the mistake yourself",
+            "explanation": "Teachers are responsible for the accuracy of materials they share."
+          },
+          {
+            "id": "s4-2",
+            "scenario": "AI creates story examples for a lesson. All the leaders and scientists in the stories are male.",
+            "question": "What is the responsible action?",
+            "options": [
+              "Use the stories as they are",
+              "Edit the examples so they are more balanced and inclusive",
+              "Ignore it because it is not the main point of the lesson",
+              "Ask the AI to add one female character only"
+            ],
+            "correctAnswer": "Edit the examples so they are more balanced and inclusive",
+            "explanation": "Teachers should reduce bias in the materials they provide."
+          },
+          {
+            "id": "s4-3",
+            "scenario": "You are short on time and consider giving students an AI-generated worksheet without reading it first.",
+            "question": "What ethical concern does this raise?",
+            "options": [
+              "None, if the AI is usually accurate",
+              "You might share incorrect or inappropriate content",
+              "Students will know you used AI",
+              "It will take longer than creating it yourself"
+            ],
+            "correctAnswer": "You might share incorrect or inappropriate content",
+            "explanation": "Always review AI content before using it with students."
+          }
+        ]
+      },
+      {
+        "id": "mod-5",
+        "title": "Supporting All Students Fairly",
+        "scenarioQuestions": [
+          {
+            "id": "s5-1",
+            "scenario": "You plan an activity where students use an AI tool at home to get writing feedback. Some students do not have internet access at home.",
+            "question": "What is the fairest decision?",
+            "options": [
+              "Require all students to complete the AI activity",
+              "Offer a non-AI alternative for students without access",
+              "Only assign the activity to students who have internet",
+              "Give extra credit only to students who use AI"
+            ],
+            "correctAnswer": "Offer a non-AI alternative for students without access",
+            "explanation": "Activities should not disadvantage students based on technology access."
+          },
+          {
+            "id": "s5-2",
+            "scenario": "AI helps you quickly create three different reading levels of the same text for your mixed-ability class.",
+            "question": "How does this support equity?",
+            "options": [
+              "It replaces the need for teacher support",
+              "It helps you provide appropriate materials for more students",
+              "It guarantees all students will succeed",
+              "It removes the need to know your students"
+            ],
+            "correctAnswer": "It helps you provide appropriate materials for more students",
+            "explanation": "AI can assist with differentiation, but teacher care remains essential."
+          }
+        ]
+      },
+      {
+        "id": "mod-6",
+        "title": "Setting Clear Rules for Students",
+        "scenarioQuestions": [
+          {
+            "id": "s6-1",
+            "scenario": "A student turns in work that was clearly written entirely by AI. Your rule allows AI only for brainstorming.",
+            "question": "What is the best first step?",
+            "options": [
+              "Give a zero without discussion",
+              "Have a private conversation with the student to review the expectations",
+              "Ignore it this once",
+              "Announce the problem to the whole class"
+            ],
+            "correctAnswer": "Have a private conversation with the student to review the expectations",
+            "explanation": "A conversation supports learning and clarifies rules."
+          },
+          {
+            "id": "s6-2",
+            "scenario": "You are starting a research project and students are unsure whether they can use AI.",
+            "question": "How can you prevent problems?",
+            "options": [
+              "Wait and see what students do",
+              "Explain the rules with clear examples before the project begins",
+              "Ban AI completely without explanation",
+              "Let students decide their own rules"
+            ],
+            "correctAnswer": "Explain the rules with clear examples before the project begins",
+            "explanation": "Clear expectations shared in advance reduce confusion."
+          },
+          {
+            "id": "s6-3",
+            "scenario": "Two students used AI differently. One used it to brainstorm, the other copied an entire AI essay. Both claim they “used AI a little.”",
+            "question": "What does this situation show?",
+            "options": [
+              "Rules are unnecessary",
+              "Students need very clear examples of what is and is not allowed",
+              "All AI use should be banned",
+              "Only the final grade matters"
+            ],
+            "correctAnswer": "Students need very clear examples of what is and is not allowed",
+            "explanation": "Specific examples help students understand boundaries."
+          }
+        ]
+      },
+      {
+        "id": "mod-7",
+        "title": "Building Good Habits",
+        "scenarioQuestions": [
+          {
+            "id": "s7-1",
+            "scenario": "You are tired and tempted to use an AI-generated lesson without checking it.",
+            "question": "Which habit should you follow?",
+            "options": [
+              "Use it to save time",
+              "Take a few minutes to review it for accuracy and appropriateness",
+              "Only check lessons for tests",
+              "Trust the AI if the formatting looks good"
+            ],
+            "correctAnswer": "Take a few minutes to review it for accuracy and appropriateness",
+            "explanation": "Reviewing content is a fundamental ethical habit."
+          },
+          {
+            "id": "s7-2",
+            "scenario": "You want to use AI more but feel there are too many things to remember.",
+            "question": "What is a practical way to build good habits?",
+            "options": [
+              "Try to perfect everything at once",
+              "Choose one habit (for example, never entering student names) and practice it consistently",
+              "Wait until your school provides full training",
+              "Use AI only when you have extra time"
+            ],
+            "correctAnswer": "Choose one habit (for example, never entering student names) and practice it consistently",
+            "explanation": "Starting with one clear habit makes ethical use sustainable."
+          },
+          {
+            "id": "s7-3",
+            "scenario": "After several weeks, you notice you automatically remove student names and quickly review AI content before using it.",
+            "question": "What does this show?",
+            "options": [
+              "You no longer need to think about ethics",
+              "You have successfully built helpful ethical habits",
+              "You should now use AI for everything",
+              "The process is complete and needs no further attention"
+            ],
+            "correctAnswer": "You have successfully built helpful ethical habits",
+            "explanation": "Consistent small actions lead to responsible long-term practice."
+          }
+        ]
+      }
+    ]
+  }
+}
