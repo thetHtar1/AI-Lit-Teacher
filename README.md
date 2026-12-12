@@ -2,7 +2,7 @@
 
 A self-paced course for educators: **Solving Common Teacher Challenges with AI**. Seven topic modules cover prompting, tool interfaces, output quality, workflow, accessibility, privacy, and lasting habits. An onboarding lab lets teachers practice with simulated chat tools and a lesson agent. Nothing typed in the lab is sent to an AI service. Progress stays in this browser.
 
-The course content lives in `data/course.json`.
+The course content lives in `data/course.json`. Each module’s steps, pain point, and examples come from that file.
 
 ## Run locally
 
@@ -36,4 +36,4 @@ Then open [http://localhost:3000](http://localhost:3000). Stop the stack with `d
 
 ## Course shape
 
-Each module has two short lessons, a practice lab, and a three-question knowledge check. A module is complete when both lessons are marked done and the quiz has a score. The onboarding lab is complete when all four practice badges are earned. The first visit opens partway through the course, matching the learning-hub design, and later progress replaces that preview in `localStorage` under `classwise-learning-hub:v1`.
+Each module follows the steps in its `detailedProcess`, then a practice lab and a three-question knowledge check. A module is complete when every step is marked done and the quiz has a score. The onboarding lab is complete when all four practice badges are earned. The first visit opens partway through the course, matching the learning-hub design, and later progress replaces that preview in `localStorage` under `classwise-learning-hub:v1`.

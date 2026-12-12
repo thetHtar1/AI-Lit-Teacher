@@ -1,4 +1,4 @@
-import { lessonKey } from "@/lib/course";
+import { lessonCounts, lessonKey } from "@/lib/course";
 
 export const STORAGE_KEY = "classwise-learning-hub:v1";
 export const ONBOARDING_BADGE_COUNT = 4;
@@ -11,10 +11,14 @@ export type Progress = {
   badges: number[];
 };
 
-/** First-visit progress from the course design, so the hub opens mid-course. */
+function lessonsIn(moduleIndex: number): string[] {
+  return Array.from({ length: lessonCounts[moduleIndex] ?? 0 }, (_, lesson) => lessonKey(moduleIndex, lesson));
+}
+
+/** First-visit progress, with the first two modules finished so the hub opens on module 3. */
 export const previewProgress: Progress = {
   version: 1,
-  doneLessons: ["0-0", "0-1", "1-0", "1-1"],
+  doneLessons: [...lessonsIn(0), ...lessonsIn(1)],
   scores: { "0": 100, "1": 100 },
   resume: [2, 0],
   badges: [],
@@ -121,8 +125,9 @@ export function moduleChecklist(progress: Progress, moduleIndex: number, lessonC
   };
 }
 
-export function sanitizeProgress(value: unknown, moduleCount: number, lessonCount: number): Progress | null {
+export function sanitizeProgress(value: unknown, counts: number[]): Progress | null {
   if (!isRecord(value) || value.version !== 1) return null;
+  const moduleCount = counts.length;
   const doneLessons = Array.isArray(value.doneLessons)
     ? value.doneLessons.filter((key): key is string => {
         if (typeof key !== "string") return false;
@@ -135,7 +140,7 @@ export function sanitizeProgress(value: unknown, moduleCount: number, lessonCoun
           moduleIndex >= 0 &&
           moduleIndex < moduleCount &&
           lessonIndex >= 0 &&
-          lessonIndex < lessonCount &&
+          lessonIndex < (counts[moduleIndex] ?? 0) &&
           key === lessonKey(moduleIndex, lessonIndex)
         );
       })
@@ -154,9 +159,10 @@ export function sanitizeProgress(value: unknown, moduleCount: number, lessonCoun
   const resumeRaw = Array.isArray(value.resume) ? value.resume : [];
   const resumeModule = Number(resumeRaw[0]);
   const resumeLesson = Number(resumeRaw[1]);
+  const safeModule = Number.isInteger(resumeModule) && resumeModule >= 0 && resumeModule < moduleCount ? resumeModule : 0;
   const resume: [number, number] = [
-    Number.isInteger(resumeModule) && resumeModule >= 0 && resumeModule < moduleCount ? resumeModule : 0,
-    Number.isInteger(resumeLesson) && resumeLesson >= 0 && resumeLesson < lessonCount ? resumeLesson : 0,
+    safeModule,
+    Number.isInteger(resumeLesson) && resumeLesson >= 0 && resumeLesson < (counts[safeModule] ?? 0) ? resumeLesson : 0,
   ];
 
   const badges = Array.isArray(value.badges)
@@ -168,10 +174,10 @@ export function sanitizeProgress(value: unknown, moduleCount: number, lessonCoun
   return { version: 1, doneLessons, scores, resume, badges };
 }
 
-export function loadProgress(raw: string | null, moduleCount: number, lessonCount: number): Progress {
+export function loadProgress(raw: string | null, counts: number[]): Progress {
   if (!raw) return previewProgress;
   try {
-    return sanitizeProgress(JSON.parse(raw), moduleCount, lessonCount) ?? previewProgress;
+    return sanitizeProgress(JSON.parse(raw), counts) ?? previewProgress;
   } catch {
     return previewProgress;
   }

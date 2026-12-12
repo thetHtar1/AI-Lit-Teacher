@@ -92,8 +92,8 @@ function Screenshot({ text, improved }: { text: string; improved: boolean }) {
         <span className="ml-2 text-sm font-semibold text-muted">AI workspace · example</span>
       </div>
       <div className="grid flex-1 content-center gap-3 p-4 sm:p-6">
-        <span className={`w-fit rounded-full px-2.5 py-1 text-sm font-semibold ${improved ? "bg-emerald-100 text-success" : "bg-amber-100 text-amber-900"}`}>
-          {improved ? "Improved prompt" : "Initial prompt"}
+          <span className={`w-fit rounded-full px-2.5 py-1 text-sm font-semibold ${improved ? "bg-emerald-100 text-success" : "bg-amber-100 text-amber-900"}`}>
+          {improved ? "After" : "Before"}
         </span>
         <div className="rounded-lg border border-line bg-white p-3 text-sm leading-relaxed">{text}</div>
         <div aria-hidden="true" className="h-2 w-2/5 rounded bg-blue-200" />
@@ -111,7 +111,7 @@ export function Examples({ module }: { module: CourseModule }) {
   const zoomTrigger = useRef<HTMLButtonElement>(null);
   const slides: [string, string][] = [
     [module.before, module.after],
-    ["Make this better.", `${module.after} Put the result in a format I can review quickly.`],
+    [module.painPoint, module.support],
   ];
   const [old, improved] = slides[slide];
 

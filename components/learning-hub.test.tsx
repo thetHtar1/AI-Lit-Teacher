@@ -7,6 +7,10 @@ import { previewProgress, STORAGE_KEY } from "@/lib/progress";
 
 const output = course.modules[2];
 
+function quoted(value: string) {
+  return new RegExp(value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+}
+
 describe("learning hub", () => {
   afterEach(() => {
     cleanup();
@@ -28,18 +32,18 @@ describe("learning hub", () => {
     expect(screen.getAllByText("Not started").length).toBeGreaterThanOrEqual(1);
 
     await user.click(screen.getByRole("button", { name: /Resume lesson/ }));
-    expect(screen.getByRole("heading", { level: 1, name: output.lessons[0] })).toBeTruthy();
-    expect(screen.getByText(output.practice[0])).toBeTruthy();
+    expect(screen.getByText(output.lessonBlocks[0][0].text)).toBeTruthy();
     expect(screen.getByText(output.before)).toBeTruthy();
 
-    await user.click(screen.getByRole("button", { name: /Mark lesson complete/ }));
-    expect(screen.getByRole("heading", { level: 1, name: output.lessons[1] })).toBeTruthy();
-    await user.click(screen.getByRole("button", { name: /Mark lesson complete/ }));
-    expect(screen.getByText("2 of 2 lessons complete · Quiz not taken")).toBeTruthy();
+    for (let index = 0; index < output.lessons.length; index += 1) {
+      expect(screen.getByRole("heading", { level: 1, name: output.lessons[index] })).toBeTruthy();
+      await user.click(screen.getByRole("button", { name: /Mark lesson complete/ }));
+    }
+    expect(screen.getByText(`${output.lessons.length} of ${output.lessons.length} lessons complete · Quiz not taken`)).toBeTruthy();
 
     await user.click(screen.getByRole("button", { name: /Module quiz/ }));
     for (const question of output.quiz) {
-      await user.click(screen.getByRole("button", { name: new RegExp(question.correct) }));
+      await user.click(screen.getByRole("button", { name: quoted(question.correct) }));
       await user.click(screen.getByRole("button", { name: /Check answer/ }));
       expect(screen.getByText(question.why)).toBeTruthy();
       const advance = screen.queryByRole("button", { name: /Next question/ }) ?? screen.getByRole("button", { name: /See results/ });
@@ -62,8 +66,8 @@ describe("learning hub", () => {
 
     await user.click(screen.getByRole("button", { name: "Match problem to solution" }));
     for (const match of course.matches) {
-      await user.click(screen.getByRole("button", { name: new RegExp(match.solution) }));
-      await user.click(screen.getByRole("button", { name: new RegExp(match.problem) }));
+      await user.click(screen.getByRole("button", { name: quoted(match.solution) }));
+      await user.click(screen.getByRole("button", { name: quoted(match.problem) }));
     }
     await user.click(screen.getByRole("button", { name: "Check matches" }));
     expect(screen.getByText("All three matches are correct. Well done!")).toBeTruthy();

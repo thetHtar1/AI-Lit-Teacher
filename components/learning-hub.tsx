@@ -7,7 +7,7 @@ import { Examples, Video } from "@/components/lesson-media";
 import { PracticePanel } from "@/components/practice-panel";
 import { QuizPanel } from "@/components/quiz-panel";
 import { Bar, Badge, eyebrow, Heading, HeroArt, iconButton, num, padPanel, panel, primary, secondary, Tile } from "@/components/hub-ui";
-import { course, lessonKey, MODULE_TONES } from "@/lib/course";
+import { course, lessonCounts, lessonKey, MODULE_TONES } from "@/lib/course";
 import { LAB_TITLE } from "@/lib/lab";
 import {
   courseSnapshot,
@@ -22,8 +22,6 @@ import {
 } from "@/lib/progress";
 
 type View = "home" | "module" | "lesson" | "activity" | "quiz" | "completion" | "onboarding";
-
-const lessonCounts = course.modules.map((module) => module.lessons.length);
 
 function walkthrough(moduleIndex: number): string[] {
   return [
@@ -55,7 +53,7 @@ export function LearningHub({
 
   useEffect(() => {
     if (!persist || initialProgress) return;
-    setProgress(loadProgress(window.localStorage.getItem(STORAGE_KEY), course.modules.length, 2));
+    setProgress(loadProgress(window.localStorage.getItem(STORAGE_KEY), lessonCounts));
     setHydrated(true);
   }, [persist, initialProgress]);
 
@@ -280,7 +278,7 @@ export function LearningHub({
               <section className="mt-7" aria-labelledby="modules-heading">
                 <div className="mb-4">
                   <h2 id="modules-heading" className="font-display text-[27px] font-bold tracking-tight">Course modules</h2>
-                  <p className="mt-1 text-sm text-muted">Explore each challenge at your own pace.</p>
+                  <p className="mt-1 text-sm text-muted">{course.overallGoal}</p>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                   {course.modules.map((item, index) => {
@@ -313,7 +311,11 @@ export function LearningHub({
           {view === "module" && (
             <>
               {back("home", "Course overview")}
-              <Heading eyebrow={`Module ${num(moduleId)} of 07`} title={mod.title} description={mod.description} />
+              <Heading eyebrow={`Module ${num(moduleId)} of 07`} title={mod.title} description={mod.purpose} />
+              <section className={`${padPanel} mb-5`}>
+                <p className={`${eyebrow} text-brand`}>Teacher pain point</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{mod.painPoint}</p>
+              </section>
               <div className={`${padPanel} mb-5`}>
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <h2 className="font-display text-xl font-bold">Module checklist</h2>
@@ -337,7 +339,7 @@ export function LearningHub({
                         <Icon name="down" className="shrink-0 group-open:rotate-180" />
                       </summary>
                       <div className="border-t border-line p-4">
-                        <p className="mb-3 text-sm text-muted">{index === 0 ? mod.description : mod.tip}</p>
+                        <p className="mb-3 text-sm text-muted">{mod.lessonBlocks[index][0]?.text ?? mod.support}</p>
                         <button className={primary} onClick={() => go("lesson", moduleId, index)}>Open lesson <Icon name="arrow" size={17} /></button>
                       </div>
                     </details>
@@ -353,13 +355,20 @@ export function LearningHub({
           {view === "lesson" && (
             <>
               {back("module", `Module ${num(moduleId)} overview`)}
-              <Heading eyebrow={`Module ${num(moduleId)} · Lesson ${lesson + 1} of 2`} title={mod.lessons[lesson]} description={mod.description} />
+              <Heading eyebrow={`Module ${num(moduleId)} · Lesson ${lesson + 1} of ${mod.lessons.length}`} title={mod.lessons[lesson]} description={mod.purpose} />
               <div className="grid items-start gap-5 xl:grid-cols-[1.55fr_1fr]">
                 <div className="space-y-5">
                   <Video key={`${moduleId}-${lesson}`} title={mod.lessons[lesson]} tips={walkthrough(moduleId)} />
                   <section className={padPanel}>
                     <h2 className="font-display text-xl font-bold">Put it into practice</h2>
-                    <p className="my-3 text-sm leading-relaxed text-muted">{mod.practice[lesson]}</p>
+                    <div className="my-3 space-y-3">
+                      {mod.lessonBlocks[lesson].map((block) => (
+                        <div key={block.label}>
+                          <h3 className="text-sm font-bold">{block.label}</h3>
+                          <p className="text-sm leading-relaxed text-muted">{block.text}</p>
+                        </div>
+                      ))}
+                    </div>
                     <details className="mb-4 rounded-lg border border-line bg-paper px-3">
                       <summary className="flex min-h-11 items-center gap-2 text-sm font-semibold"><Icon name="bulb" size={17} /> Reveal a teaching tip</summary>
                       <p className="pb-3 text-sm text-muted">{mod.tip}</p>
@@ -407,8 +416,8 @@ export function LearningHub({
                 <h2 className="mx-auto my-3 max-w-lg font-display text-3xl font-bold">{course.title}</h2>
                 <p className="text-muted">
                   {snapshot.finishedCourse
-                    ? `You finished all ${snapshot.total} modules. Well done!`
-                    : `${snapshot.totalDone} of ${snapshot.total} modules complete. Earn all four onboarding badges and finish the lessons and quizzes in the seven topic modules.`}
+                    ? `You finished all ${snapshot.total} modules. ${course.outcome}`
+                    : `${snapshot.totalDone} of ${snapshot.total} modules complete. ${course.outcome}`}
                 </p>
                 <div className="mx-auto mt-5 max-w-sm"><Bar name="Completion progress" value={snapshot.percent} /></div>
                 <p className="mt-2 text-sm font-bold text-success">{snapshot.percent}% complete</p>

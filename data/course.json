@@ -1,358 +1,206 @@
 {
-  "schemaVersion": 1,
-  "title": "Solving Common Teacher Challenges with AI",
-  "hubName": "Classwise",
-  "hubTagline": "Teacher Learning Hub",
-  "courseLabel": "AI for Educators",
-  "durationLabel": "~2 hours total",
-  "heroEyebrow": "Practical AI for educators",
-  "heroSummary": "Build practical AI skills for real classroom challenges, one manageable lesson at a time.",
-  "onboardingTitle": "Get Comfortable with AI Interfaces",
-  "onboardingSummary": "Get hands-on with chat and lesson-planning tools in a safe simulation.",
-  "onboardingLead": "Practice with four simulated tools before opening a real one. No account needed, and nothing you type is sent to an AI service.",
-  "matches": [
-    {
-      "problem": "A draft sounds confident but has no source",
-      "solution": "Verify the claim independently"
-    },
-    {
-      "problem": "A draft is too broad for tomorrow’s lesson",
-      "solution": "Add the grade level and learning objective"
-    },
-    {
-      "problem": "A draft contains identifiable student details",
-      "solution": "Replace the details with fictional examples"
-    }
-  ],
-  "modules": [
-    {
-      "id": "prompting-techniques",
-      "icon": "spark",
-      "title": "Prompting Technique Problems",
-      "short": "Prompting techniques",
-      "description": "Write clearer prompts and get more useful first drafts.",
-      "lessons": [
-        "The anatomy of a useful prompt",
-        "Turn a vague prompt into a clear request"
-      ],
-      "tip": "Name the audience, the task, and the output format before you send a prompt.",
-      "before": "Make a lesson about fractions.",
-      "after": "Draft a 15-minute Grade 4 fractions lesson with a visual model, two examples, and an exit ticket.",
-      "practice": [
-        "Underline the task, audience, and deliverable in a prompt you already use. If one is missing, add it and compare the two drafts.",
-        "Replace broad words such as “engaging” with something observable: a two-minute discussion, three sample questions, or an exit ticket."
-      ],
-      "quiz": [
-        {
-          "question": "What makes a prompt easier to act on?",
-          "correct": "A clear task and output format",
-          "distractors": [
-            "More exclamation marks",
-            "A longer greeting"
-          ],
-          "why": "A specific deliverable gives the tool a clear target."
+  "course": {
+    "id": "solving-common-teacher-challenges-with-ai",
+    "title": "Solving Common Teacher Challenges with AI",
+    "purpose": "Help teachers overcome practical barriers when using AI tools so they can save time, reduce stress, and create better learning materials with confidence.",
+    "overallGoal": "Enable teachers to move from frustration and trial-and-error to consistent, effective, and sustainable use of AI in their daily teaching practice.",
+    "modules": [
+      {
+        "id": "mod-1",
+        "title": "Prompting Technique Problems",
+        "purpose": "Solve the problem of teachers not knowing how to communicate clearly with AI, which leads to poor results and wasted time.",
+        "teacherPainPoint": "Teachers type short or vague requests and receive generic, unusable, or incorrect content. They then spend more time editing than if they had created the material themselves.",
+        "detailedProcess": {
+          "step1_identifyProblem": {
+            "action": "Recognize weak prompts",
+            "examples": [
+              "Make a lesson about fractions",
+              "Create something on the water cycle",
+              "Help me with a quiz"
+            ],
+            "whyItFails": "Missing role, grade level, student needs, length, and format"
+          },
+          "step2_learnFormula": {
+            "action": "Apply the 5-Part Prompting Formula",
+            "formula": "Role + Task + Context + Constraints + Format",
+            "explanation": "This structure gives the AI clear instructions so the first result is much closer to what the teacher needs."
+          },
+          "step3_practiceRewrite": {
+            "action": "Rewrite real teacher prompts",
+            "before": "Make something about the water cycle for my class.",
+            "after": "You are an experienced 5th-grade science teacher. Create a short reading passage (maximum 150 words) about the water cycle for 5th graders, some of whom read below grade level. Use simple vocabulary. Include evaporation, condensation, and precipitation. Then create 3 multiple-choice questions with an answer key.",
+            "result": "Teacher receives usable content that requires only light editing."
+          },
+          "step4_createTemplates": {
+            "action": "Build personal reusable prompt templates",
+            "templateExample": "You are a [grade] [subject] teacher. Create [task] about [topic] for students who [context/needs]. Keep it [length and reading level]. Format the output as [desired structure]."
+          },
+          "step5_applyDaily": {
+            "action": "Use the formula every time before generating content",
+            "benefit": "Reduces editing time by 50-70% on most tasks"
+          }
         },
-        {
-          "question": "What context helps tailor an exit ticket?",
-          "correct": "Grade level and learning objective",
-          "distractors": [
-            "The name of the school",
-            "The day of the week"
-          ],
-          "why": "Grade level and objective guide the difficulty and content."
+        "teacherSupport": "Provides ready-to-copy templates and before/after examples so teachers can immediately improve their results."
+      },
+      {
+        "id": "mod-2",
+        "title": "Usability & Interface Problems",
+        "purpose": "Help teachers feel comfortable and confident navigating different AI interfaces without feeling overwhelmed.",
+        "teacherPainPoint": "Dashboards have too many options. Teachers don’t know where to click, how to save work, or how different tools (chat vs structured) work.",
+        "detailedProcess": {
+          "step1_orientation": {
+            "action": "Learn the 3-step quick start for any AI tool",
+            "steps": [
+              "Find the main input area (chat box or form)",
+              "Locate the generate/create button",
+              "Identify where results are saved or exported"
+            ]
+          },
+          "step2_compareInterfaces": {
+            "action": "Understand the two main types of AI tools",
+            "type1": "Free-form chat (Grok, ChatGPT, Claude) – flexible but requires strong prompts",
+            "type2": "Structured/agent tools (Mexty, MagicSchool, Eduaide) – guided forms or chat that produce more consistent classroom outputs"
+          },
+          "step3_practiceNavigation": {
+            "action": "Complete guided interface walkthroughs",
+            "activities": [
+              "Click through a simulated chat interface",
+              "Practice with a structured tool mockup",
+              "Locate save, export, and history features"
+            ]
+          },
+          "step4_reduceOverwhelm": {
+            "action": "Focus on only 1-2 tools at the beginning",
+            "strategy": "Master one interface before adding another"
+          }
         },
-        {
-          "question": "A draft is too long. What should you try?",
-          "correct": "Specify a time or word limit",
-          "distractors": [
-            "Repeat the same prompt",
-            "Remove the task description"
-          ],
-          "why": "A concrete limit is easier to follow than “make it shorter”."
-        }
-      ]
-    },
-    {
-      "id": "usability-interface",
-      "icon": "home",
-      "title": "Usability & Interface Problems",
-      "short": "Usability & interface",
-      "description": "Find your way around AI tools and build a repeatable starting routine.",
-      "lessons": [
-        "Find the controls that matter",
-        "Keep context when starting a new chat"
-      ],
-      "tip": "Keep reusable prompt templates outside the tool so you can switch interfaces without losing your work.",
-      "before": "Continue from our other chat.",
-      "after": "Here is the learning objective from my planning notes. Use it to draft a five-minute warm-up.",
-      "practice": [
-        "Find the message box, chat history, and help controls in a school-approved tool. Try a new chat with an invented example.",
-        "Copy only the relevant objective and constraints into a new chat. Leave out unrelated messages and any identifying details."
-      ],
-      "quiz": [
-        {
-          "question": "Where should you keep a reusable prompt?",
-          "correct": "A school-approved template document",
-          "distractors": [
-            "Only in a chat history",
-            "In a temporary browser tab"
-          ],
-          "why": "A separate template is easier to find and reuse."
+        "teacherSupport": "Interactive simulations and clear visual guides that reduce fear of new interfaces."
+      },
+      {
+        "id": "mod-3",
+        "title": "Output Quality & Reliability Problems",
+        "purpose": "Teach teachers how to quickly evaluate and improve AI-generated content so it is accurate, appropriate, and usable in the classroom.",
+        "teacherPainPoint": "AI sometimes produces factual errors, wrong reading levels, generic language, or content that doesn’t match the lesson objective.",
+        "detailedProcess": {
+          "step1_useChecklist": {
+            "action": "Apply a 5-point review checklist to every output",
+            "checklist": [
+              "Is the information factually accurate?",
+              "Does it match the intended grade level?",
+              "Is the language suitable for my students?",
+              "Does it support my learning objective?",
+              "Does it sound natural and teacher-like?"
+            ]
+          },
+          "step2_groundTheAI": {
+            "action": "Provide your own materials whenever possible",
+            "method": "Paste your text, standards, or examples into the prompt so the AI works from your content instead of inventing information."
+          },
+          "step3_editEfficiently": {
+            "action": "Make targeted edits instead of rewriting everything",
+            "focus": "Fix accuracy, adjust reading level, and add your personal voice"
+          },
+          "step4_iterateIfNeeded": {
+            "action": "Use follow-up prompts to improve specific parts",
+            "example": "Make the vocabulary simpler for 4th-grade readers and add one real-life example."
+          }
         },
-        {
-          "question": "When is a new chat useful?",
-          "correct": "When switching to an unrelated task",
-          "distractors": [
-            "After every sentence",
-            "Only after finishing a term"
-          ],
-          "why": "A fresh conversation reduces unrelated context."
+        "teacherSupport": "Clear checklist and editing strategies that protect instructional quality."
+      },
+      {
+        "id": "mod-4",
+        "title": "Workflow & Time-Related Problems",
+        "purpose": "Help teachers integrate AI into their existing routine so it actually saves time instead of creating extra work.",
+        "teacherPainPoint": "Teachers try AI, spend a long time fixing the results, and conclude it is faster to do the work manually.",
+        "detailedProcess": {
+          "step1_firstDraftRule": {
+            "action": "Use AI only for the first draft (60-70% of the work)",
+            "rule": "Always complete and personalize the final version yourself."
+          },
+          "step2_chooseRightTasks": {
+            "action": "Use AI for high-effort, repetitive tasks",
+            "goodTasks": ["Leveled readings", "Quiz questions", "Lesson skeletons", "Differentiation", "Rubrics"],
+            "avoidTasks": ["Highly creative or deeply personal content that needs your unique voice from the start"]
+          },
+          "step3_buildSimpleRoutine": {
+            "action": "Create a light weekly workflow",
+            "example": "Generate materials early in the week, make light edits, save reusable prompts."
+          },
+          "step4_organizeOutputs": {
+            "action": "Save good prompts and results in a personal folder",
+            "benefit": "Reuse successful prompts instead of starting from zero every time."
+          }
         },
-        {
-          "question": "A tool changes its layout. What helps first?",
-          "correct": "Find its current help guide",
-          "distractors": [
-            "Assume the feature is removed",
-            "Share your password for help"
-          ],
-          "why": "Current documentation can show where controls moved."
-        }
-      ]
-    },
-    {
-      "id": "output-quality",
-      "icon": "target",
-      "title": "Output Quality & Reliability Problems",
-      "short": "Output quality & reliability",
-      "description": "Spot unreliable answers and turn AI drafts into materials you can trust.",
-      "lessons": [
-        "Spotting unreliable AI outputs",
-        "Build a quick verification routine"
-      ],
-      "tip": "Before sharing an AI-generated resource, verify one factual claim and check that it matches your learning objective.",
-      "before": "Give me facts about the Moon for my class.",
-      "after": "Draft three Grade 5 facts about the Moon. Flag claims to verify and suggest a primary source for each.",
-      "practice": [
-        "Circle specific facts, quotations, and citations in a draft. Those are good candidates for an independent check, even when the writing sounds confident.",
-        "Open a trusted source and check whether it actually supports the claim. Then read the draft once more against the learning objective before sharing it."
-      ],
-      "quiz": [
-        {
-          "question": "An answer sounds confident but gives no source. What should you do?",
-          "correct": "Check the claim against a trusted source",
-          "distractors": [
-            "Trust it because it sounds confident",
-            "Ask the tool to sound more certain"
-          ],
-          "why": "Fluency is not evidence. Verify important claims independently."
+        "teacherSupport": "Practical routines that fit real teacher schedules."
+      },
+      {
+        "id": "mod-5",
+        "title": "Differentiation, Accessibility & Equity Problems",
+        "purpose": "Enable teachers to quickly create materials that support diverse learners, including different reading levels and multilingual students.",
+        "teacherPainPoint": "Creating multiple versions of the same material for different students is extremely time-consuming.",
+        "detailedProcess": {
+          "step1_requestMultipleLevels": {
+            "action": "Ask for several reading levels in one prompt",
+            "examplePrompt": "Create the same short passage about the water cycle at 3rd-grade, 5th-grade, and 7th-grade reading levels."
+          },
+          "step2_supportLanguageLearners": {
+            "action": "Request simplified language, vocabulary support, or translations",
+            "method": "Specify 'simple sentences' or 'include key vocabulary with definitions'."
+          },
+          "step3_checkAccessibility": {
+            "action": "Review for clarity, structure, and inclusivity",
+            "focus": "Clear headings, short paragraphs, and culturally appropriate examples."
+          }
         },
-        {
-          "question": "An AI draft includes a questionable citation. What is the best next step?",
-          "correct": "Open the original source and check the claim",
-          "distractors": [
-            "Keep it if it looks academic",
-            "Delete all citations automatically"
-          ],
-          "why": "A useful citation exists and actually supports the claim."
+        "teacherSupport": "Fast methods to produce differentiated materials without starting from scratch."
+      },
+      {
+        "id": "mod-6",
+        "title": "Technical, Privacy & Practical Limitations",
+        "purpose": "Help teachers use AI safely and effectively within free-plan limits and school constraints.",
+        "teacherPainPoint": "Teachers worry about student data, hit usage limits, or struggle to export and share content.",
+        "detailedProcess": {
+          "step1_protectPrivacy": {
+            "action": "Never enter student names, grades, or personal information",
+            "safePractice": "Use general descriptions only (e.g., '5th-grade students who need reading support')."
+          },
+          "step2_workWithinLimits": {
+            "action": "Prioritize the most valuable tasks on free plans",
+            "strategy": "Generate core materials first and save them outside the tool."
+          },
+          "step3_exportAndSave": {
+            "action": "Always export or copy important results immediately",
+            "recommendedFormats": ["Google Docs", "PDF", "Word"]
+          }
         },
-        {
-          "question": "Before using a worksheet, what should you check?",
-          "correct": "Accuracy and alignment to the learning goal",
-          "distractors": [
-            "Only the page layout",
-            "Only the number of questions"
-          ],
-          "why": "A polished worksheet still needs to teach the right thing accurately."
-        }
-      ]
-    },
-    {
-      "id": "workflow-time",
-      "icon": "clock",
-      "title": "Workflow & Time-Related Problems",
-      "short": "Workflow & time",
-      "description": "Use AI for bounded tasks without adding more work to your day.",
-      "lessons": [
-        "Choose a task worth automating",
-        "Create a five-minute review routine"
-      ],
-      "tip": "Start with a task that is easy to review, and time the entire workflow—not just the first draft.",
-      "before": "Plan everything for next week.",
-      "after": "Draft three review questions for tomorrow’s objective. Include a brief answer key for quick checking.",
-      "practice": [
-        "Pick a task you do every week, like drafting a warm-up. Compare the total time with and without AI, including the time you spend checking the output.",
-        "Set a five-minute timer and check three things: accuracy, fit for the lesson, and what needs revision. If the draft needs a rewrite, stop and use your usual approach."
-      ],
-      "quiz": [
-        {
-          "question": "What is a good first workflow to try?",
-          "correct": "A short, repeatable task with a clear output",
-          "distractors": [
-            "An entire reporting cycle",
-            "An unreviewed family email"
-          ],
-          "why": "A bounded task is easier to test and review."
+        "teacherSupport": "Clear safety rules and practical workarounds for free-tier limitations."
+      },
+      {
+        "id": "mod-7",
+        "title": "Building Confidence & Sustainable Habits",
+        "purpose": "Help teachers build long-term confidence and a simple personal system so AI use becomes a helpful habit rather than a source of stress.",
+        "teacherPainPoint": "Teachers try many tools, feel overwhelmed, and eventually stop using AI altogether.",
+        "detailedProcess": {
+          "step1_startSmall": {
+            "action": "Choose only one task and one tool to practice for the first two weeks",
+            "example": "Use AI only for creating leveled readings."
+          },
+          "step2_buildPersonalToolkit": {
+            "action": "Select 2-3 approaches that work best for your teaching style",
+            "result": "A small, reliable set of prompts and tools instead of constant switching."
+          },
+          "step3_reflectAndAdjust": {
+            "action": "Regularly ask: Did this actually save me time?",
+            "decision": "Keep what works and stop what doesn’t."
+          },
+          "step4_maintainBalance": {
+            "action": "Remember that teacher judgment always comes last",
+            "principle": "AI assists. The teacher decides."
+          }
         },
-        {
-          "question": "What should a time comparison include?",
-          "correct": "Prompting, checking, and revision",
-          "distractors": [
-            "Only generation time",
-            "Only typing time"
-          ],
-          "why": "The total effort matters more than the draft speed."
-        },
-        {
-          "question": "If reviewing takes longer than writing, what now?",
-          "correct": "Simplify or stop using AI for that task",
-          "distractors": [
-            "Add more steps",
-            "Skip the review"
-          ],
-          "why": "Use AI where it genuinely helps, without sacrificing quality."
-        }
-      ]
-    },
-    {
-      "id": "differentiation-equity",
-      "icon": "layers",
-      "title": "Differentiation, Accessibility & Equity Problems",
-      "short": "Accessibility & equity",
-      "description": "Offer flexible paths to the same learning goal without lowering expectations.",
-      "lessons": [
-        "Adapt a resource for different learners",
-        "Review materials for access and bias"
-      ],
-      "tip": "Keep the learning goal fixed while varying language, scaffolds, and ways to respond.",
-      "before": "Make an easier version for struggling students.",
-      "after": "Keep the same reasoning goal. Add a vocabulary box and sentence starters, and offer written or spoken responses.",
-      "practice": [
-        "Start with the learning objective. Ask for two ways to access the material and two ways to respond, all aimed at the same objective.",
-        "Look for readable language, accurate captions, and varied perspectives. Ask who might be excluded by the materials or the way learners are expected to respond."
-      ],
-      "quiz": [
-        {
-          "question": "What should stay consistent when adding scaffolds?",
-          "correct": "The core learning goal",
-          "distractors": [
-            "The exact sentence length",
-            "One required response format"
-          ],
-          "why": "Scaffolds change access, not the intended learning."
-        },
-        {
-          "question": "Which addition improves an instructional video?",
-          "correct": "Accurate captions",
-          "distractors": [
-            "Music only",
-            "Smaller controls"
-          ],
-          "why": "Captions make spoken content accessible in more contexts."
-        },
-        {
-          "question": "How can you review examples for bias?",
-          "correct": "Look for stereotypes and missing perspectives",
-          "distractors": [
-            "Count the words",
-            "Trust the first result"
-          ],
-          "why": "A deliberate review can identify patterns a draft overlooks."
-        }
-      ]
-    },
-    {
-      "id": "privacy-limits",
-      "icon": "book",
-      "title": "Technical, Privacy & Practical Limitations",
-      "short": "Technology & privacy",
-      "description": "Choose approved tools and protect sensitive classroom information.",
-      "lessons": [
-        "Know what not to share",
-        "Plan for tool and access limits"
-      ],
-      "tip": "Use invented examples for practice and check school policy before using any external tool.",
-      "before": "Summarize these named student records.",
-      "after": "Using these fictional examples, suggest three ways to group common misconceptions.",
-      "practice": [
-        "Check your school’s tool policy before using any classroom material. In practice prompts, replace student details with invented cases rather than merely removing names.",
-        "Prepare an offline alternative for the same learning goal. Test whether students can still participate if the tool is unavailable or blocked."
-      ],
-      "quiz": [
-        {
-          "question": "What is safest for practicing an AI workflow?",
-          "correct": "Invented, non-identifiable examples",
-          "distractors": [
-            "Real student names",
-            "Private accommodation records"
-          ],
-          "why": "Fictional examples avoid exposing sensitive student data."
-        },
-        {
-          "question": "What should guide your choice of tool?",
-          "correct": "School policy and approved access",
-          "distractors": [
-            "A social media recommendation alone",
-            "The brightest interface"
-          ],
-          "why": "Follow your institution’s privacy and accessibility requirements."
-        },
-        {
-          "question": "What helps if access fails in class?",
-          "correct": "An offline alternative for the same goal",
-          "distractors": [
-            "Cancel the learning activity",
-            "Ask students to use personal accounts"
-          ],
-          "why": "A backup keeps the objective attainable without the tool."
-        }
-      ]
-    },
-    {
-      "id": "confidence-habits",
-      "icon": "award",
-      "title": "Building Confidence & Sustainable Habits",
-      "short": "Confidence & habits",
-      "description": "Build a practical routine you can keep using after the course.",
-      "lessons": [
-        "Pick one habit to start with",
-        "Reflect and refine your AI routine"
-      ],
-      "tip": "Keep a small record of what saved time, what needed correction, and what you want to try next.",
-      "before": "Help me use AI more.",
-      "after": "Suggest one low-stakes planning task to try this week and a quick way to decide whether it helped.",
-      "practice": [
-        "Choose one routine you already do. Add a small AI-assisted step, such as drafting two versions of a warm-up before your weekly planning meeting.",
-        "After one week, write down what saved time, what needed correction, and whether you would use the same process again. Change one thing at a time."
-      ],
-      "quiz": [
-        {
-          "question": "What makes a habit easier to sustain?",
-          "correct": "A small task tied to an existing routine",
-          "distractors": [
-            "Trying every new feature at once",
-            "Changing your routine daily"
-          ],
-          "why": "Pairing a small task with an existing cue makes it repeatable."
-        },
-        {
-          "question": "What belongs in a short reflection?",
-          "correct": "What helped and what needed review",
-          "distractors": [
-            "Only the tool name",
-            "Only the prompt length"
-          ],
-          "why": "Reflection helps you decide what to keep or change."
-        },
-        {
-          "question": "What is a useful sign of progress?",
-          "correct": "Better materials with manageable review time",
-          "distractors": [
-            "Using AI in every lesson",
-            "Never changing a prompt"
-          ],
-          "why": "Value and judgment matter more than frequency."
-        }
-      ]
-    }
-  ]
+        "teacherSupport": "Encouragement and simple habits that lead to lasting, low-stress AI use."
+      }
+    ],
+    "courseOutcome": "Teachers finish the course able to write better prompts, navigate AI tools confidently, evaluate and improve outputs quickly, protect student privacy, differentiate materials efficiently, and integrate AI into their workflow in a sustainable way."
+  }
 }
