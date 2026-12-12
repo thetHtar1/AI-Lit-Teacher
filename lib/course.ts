@@ -32,6 +32,7 @@ export type CourseModule = {
   checklist: string[];
   workedExample: boolean;
   quiz: QuizQuestion[];
+  video?: { src: string; title: string };
 };
 
 export type Course = {
@@ -358,6 +359,7 @@ function projectModule(
   module: SourceModule,
   index: number,
   quizzes: Record<string, QuizQuestion[]>,
+  video?: { src: string; title: string },
 ): CourseModule {
   if ((module.scenarioQuestions ?? []).length > 0) return projectScenarioModule(module, index);
   const steps = Object.values(module.detailedProcess ?? {});
@@ -385,6 +387,7 @@ function projectModule(
     checklist: module.quickChecklist ?? [],
     workedExample: true,
     quiz,
+    video,
   };
 }
 
@@ -430,6 +433,7 @@ function projectCourse(
     includeOnboarding: boolean;
     matches: Course["matches"];
     quizzes: Record<string, QuizQuestion[]>;
+    videos?: Record<string, { src: string; title: string }>;
   },
 ): Course {
   const situations = situationCount(source);
@@ -453,9 +457,14 @@ function projectCourse(
     onboardingSummary: "Get hands-on with chat and lesson-planning tools in a safe simulation.",
     onboardingLead: "Practice with four simulated tools before opening a real one. No account needed, and nothing you type is sent to an AI service.",
     matches: options.matches,
-    modules: source.modules.map((module, index) => projectModule(module, index, options.quizzes)),
+    modules: source.modules.map((module, index) => projectModule(module, index, options.quizzes, options.videos?.[module.id])),
   };
 }
+
+const PROMPTING_VIDEO = {
+  src: "/videos/prompting-technique-problems.mp4",
+  title: "From Weak Prompt to Classroom-Ready Result in 60 Seconds",
+};
 
 export const course: Course = projectCourse(sourceCourse.course, {
   heroEyebrow: "Practical AI for educators",
@@ -463,6 +472,7 @@ export const course: Course = projectCourse(sourceCourse.course, {
   includeOnboarding: true,
   matches: CHALLENGE_MATCHES,
   quizzes: QUIZZES,
+  videos: { "mod-1": PROMPTING_VIDEO },
 });
 
 export const ethicsCourse: Course = projectCourse((ethicsFile as unknown as SourceCourse).course, {

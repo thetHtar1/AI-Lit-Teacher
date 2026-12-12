@@ -31,6 +31,11 @@ describe("course content", () => {
       label: "Formula",
       text: "Role + Task + Context + Constraints + Format",
     });
+    expect(course.modules[0].video).toEqual({
+      src: "/videos/prompting-technique-problems.mp4",
+      title: "From Weak Prompt to Classroom-Ready Result in 60 Seconds",
+    });
+    expect(course.modules[2].video).toBeUndefined();
     expect(course.modules[2].lessons[0]).toBe("Apply a 5-point review checklist to every output");
     expect(course.modules[5].lessons[0]).toMatch(/student names/);
     expect(course.modules[6].after).toBe("AI assists. The teacher decides.");
@@ -67,6 +72,7 @@ describe("course content", () => {
     expect(privacy.quiz[1].scenario).toMatch(/Sofia who has dyslexia/);
     expect(privacy.quiz[1].correct).toMatch(/student’s name and personal learning information/);
     expect(privacy.quiz[1].distractors).not.toContain(privacy.quiz[1].correct);
+    expect(ethicsCourse.modules[0].video).toBeUndefined();
     expect(course.id).not.toBe(ethicsCourse.id);
     expect(course.modules[2].quiz).toHaveLength(3);
     expect(course.modules[2].workedExample).toBe(true);

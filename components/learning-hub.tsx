@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icon";
 import { InterfaceLab } from "@/components/interface-lab";
-import { Examples, Video } from "@/components/lesson-media";
+import { Examples, ModuleVideo, Video } from "@/components/lesson-media";
 import { PracticePanel } from "@/components/practice-panel";
 import { QuizPanel } from "@/components/quiz-panel";
 import { Bar, Badge, eyebrow, Heading, HeroArt, iconButton, num, padPanel, panel, primary, secondary, Tile } from "@/components/hub-ui";
@@ -387,6 +387,7 @@ export function LearningHub({
             <>
               {back("home", "Course overview")}
               <Heading eyebrow={`Module ${num(moduleId)} of ${String(selected.modules.length).padStart(2, "0")}`} title={mod.title} description={mod.purpose} />
+              {mod.video && <ModuleVideo src={mod.video.src} title={mod.video.title} />}
               {mod.painPoint && (
                 <section className={`${padPanel} mb-5`}>
                   <p className={`${eyebrow} text-brand`}>Teacher pain point</p>
@@ -445,7 +446,11 @@ export function LearningHub({
               <Heading eyebrow={`Module ${num(moduleId)} · Lesson ${lesson + 1} of ${mod.lessons.length}`} title={mod.lessons[lesson]} description={mod.purpose} />
               <div className={`grid items-start gap-5 ${mod.workedExample ? "xl:grid-cols-[1.55fr_1fr]" : ""}`}>
                 <div className="space-y-5">
-                  <Video key={`${moduleId}-${lesson}`} title={mod.lessons[lesson]} tips={walkthrough(mod.tip)} />
+                  {mod.video ? (
+                    <ModuleVideo src={mod.video.src} title={mod.video.title} />
+                  ) : (
+                    <Video key={`${moduleId}-${lesson}`} title={mod.lessons[lesson]} tips={walkthrough(mod.tip)} />
+                  )}
                   <section className={padPanel}>
                     <h2 className="font-display text-xl font-bold">Put it into practice</h2>
                     <div className="my-3 space-y-3">

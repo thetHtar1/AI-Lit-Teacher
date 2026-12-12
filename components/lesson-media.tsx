@@ -5,6 +5,22 @@ import { Icon } from "@/components/icon";
 import { iconButton, padPanel, eyebrow, secondary, Toggle } from "@/components/hub-ui";
 import type { CourseModule } from "@/lib/course";
 
+export function ModuleVideo({ src, title }: { src: string; title: string }) {
+  return (
+    <figure className="mb-5 overflow-hidden rounded-2xl bg-[#162763] text-white">
+      <video
+        className="aspect-video w-full bg-black"
+        controls
+        playsInline
+        preload="metadata"
+        src={src}
+        aria-label={title}
+      />
+      <figcaption className="px-4 py-3 text-sm font-semibold">{title}</figcaption>
+    </figure>
+  );
+}
+
 export function Video({
   title,
   tips,

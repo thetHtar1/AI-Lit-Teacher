@@ -96,6 +96,16 @@ describe("learning hub", () => {
     expect(screen.getAllByText("Complete").length).toBeGreaterThanOrEqual(2);
   });
 
+  it("plays the prompting module video", async () => {
+    const user = userEvent.setup();
+    const { container } = render(<LearningHub initialProgress={previewProgress} persist={false} />);
+    await user.click(screen.getAllByRole("button", { name: /Prompting Technique Problems/ })[0]);
+    const player = container.querySelector("video");
+    expect(player?.getAttribute("src")).toBe(course.modules[0].video?.src);
+    expect(screen.getByText("From Weak Prompt to Classroom-Ready Result in 60 Seconds")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Play walkthrough" })).toBeNull();
+  });
+
   it("stores the preview progress in this browser", async () => {
     render(<LearningHub />);
     await screen.findByRole("heading", { name: /Solving Common Teacher/ });
