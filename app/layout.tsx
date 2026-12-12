@@ -1,46 +1,34 @@
 import type { Metadata } from "next";
-import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
+import { DM_Sans, Inter } from "next/font/google";
 import "./globals.css";
 
-const sans = Source_Sans_3({
+const sans = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
 });
 
-const serif = Source_Serif_4({
+const display = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-serif",
+  variable: "--font-display",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "AI as a Fellow Teacher's Toolkit",
-    template: "%s · Fellow Teacher",
+    default: "Solving Common Teacher Challenges with AI",
+    template: "%s · Classwise",
   },
   description:
-    "A problem-first AI literacy practice for K-12 teachers. Describe a classroom snag, rehearse a scenario, and keep your progress in this browser.",
+    "Classwise Teacher Learning Hub. A self-paced course that helps educators solve common classroom challenges with AI.",
 };
 
 export const dynamic = "force-dynamic";
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
-      <body>
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-30 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
-        >
-          Skip to content
-        </a>
-        <SiteHeader />
-        <main id="main">{children}</main>
-        <SiteFooter />
-      </body>
+    <html lang="en" className={`${sans.variable} ${display.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

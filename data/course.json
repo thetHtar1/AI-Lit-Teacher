@@ -1,0 +1,206 @@
+{
+  "course": {
+    "id": "solving-common-teacher-challenges-with-ai",
+    "title": "Solving Common Teacher Challenges with AI",
+    "purpose": "Help teachers overcome practical barriers when using AI tools so they can save time, reduce stress, and create better learning materials with confidence.",
+    "overallGoal": "Enable teachers to move from frustration and trial-and-error to consistent, effective, and sustainable use of AI in their daily teaching practice.",
+    "modules": [
+      {
+        "id": "mod-1",
+        "title": "Prompting Technique Problems",
+        "purpose": "Solve the problem of teachers not knowing how to communicate clearly with AI, which leads to poor results and wasted time.",
+        "teacherPainPoint": "Teachers type short or vague requests and receive generic, unusable, or incorrect content. They then spend more time editing than if they had created the material themselves.",
+        "detailedProcess": {
+          "step1_identifyProblem": {
+            "action": "Recognize weak prompts",
+            "examples": [
+              "Make a lesson about fractions",
+              "Create something on the water cycle",
+              "Help me with a quiz"
+            ],
+            "whyItFails": "Missing role, grade level, student needs, length, and format"
+          },
+          "step2_learnFormula": {
+            "action": "Apply the 5-Part Prompting Formula",
+            "formula": "Role + Task + Context + Constraints + Format",
+            "explanation": "This structure gives the AI clear instructions so the first result is much closer to what the teacher needs."
+          },
+          "step3_practiceRewrite": {
+            "action": "Rewrite real teacher prompts",
+            "before": "Make something about the water cycle for my class.",
+            "after": "You are an experienced 5th-grade science teacher. Create a short reading passage (maximum 150 words) about the water cycle for 5th graders, some of whom read below grade level. Use simple vocabulary. Include evaporation, condensation, and precipitation. Then create 3 multiple-choice questions with an answer key.",
+            "result": "Teacher receives usable content that requires only light editing."
+          },
+          "step4_createTemplates": {
+            "action": "Build personal reusable prompt templates",
+            "templateExample": "You are a [grade] [subject] teacher. Create [task] about [topic] for students who [context/needs]. Keep it [length and reading level]. Format the output as [desired structure]."
+          },
+          "step5_applyDaily": {
+            "action": "Use the formula every time before generating content",
+            "benefit": "Reduces editing time by 50-70% on most tasks"
+          }
+        },
+        "teacherSupport": "Provides ready-to-copy templates and before/after examples so teachers can immediately improve their results."
+      },
+      {
+        "id": "mod-2",
+        "title": "Usability & Interface Problems",
+        "purpose": "Help teachers feel comfortable and confident navigating different AI interfaces without feeling overwhelmed.",
+        "teacherPainPoint": "Dashboards have too many options. Teachers don’t know where to click, how to save work, or how different tools (chat vs structured) work.",
+        "detailedProcess": {
+          "step1_orientation": {
+            "action": "Learn the 3-step quick start for any AI tool",
+            "steps": [
+              "Find the main input area (chat box or form)",
+              "Locate the generate/create button",
+              "Identify where results are saved or exported"
+            ]
+          },
+          "step2_compareInterfaces": {
+            "action": "Understand the two main types of AI tools",
+            "type1": "Free-form chat (Grok, ChatGPT, Claude) – flexible but requires strong prompts",
+            "type2": "Structured/agent tools (Mexty, MagicSchool, Eduaide) – guided forms or chat that produce more consistent classroom outputs"
+          },
+          "step3_practiceNavigation": {
+            "action": "Complete guided interface walkthroughs",
+            "activities": [
+              "Click through a simulated chat interface",
+              "Practice with a structured tool mockup",
+              "Locate save, export, and history features"
+            ]
+          },
+          "step4_reduceOverwhelm": {
+            "action": "Focus on only 1-2 tools at the beginning",
+            "strategy": "Master one interface before adding another"
+          }
+        },
+        "teacherSupport": "Interactive simulations and clear visual guides that reduce fear of new interfaces."
+      },
+      {
+        "id": "mod-3",
+        "title": "Output Quality & Reliability Problems",
+        "purpose": "Teach teachers how to quickly evaluate and improve AI-generated content so it is accurate, appropriate, and usable in the classroom.",
+        "teacherPainPoint": "AI sometimes produces factual errors, wrong reading levels, generic language, or content that doesn’t match the lesson objective.",
+        "detailedProcess": {
+          "step1_useChecklist": {
+            "action": "Apply a 5-point review checklist to every output",
+            "checklist": [
+              "Is the information factually accurate?",
+              "Does it match the intended grade level?",
+              "Is the language suitable for my students?",
+              "Does it support my learning objective?",
+              "Does it sound natural and teacher-like?"
+            ]
+          },
+          "step2_groundTheAI": {
+            "action": "Provide your own materials whenever possible",
+            "method": "Paste your text, standards, or examples into the prompt so the AI works from your content instead of inventing information."
+          },
+          "step3_editEfficiently": {
+            "action": "Make targeted edits instead of rewriting everything",
+            "focus": "Fix accuracy, adjust reading level, and add your personal voice"
+          },
+          "step4_iterateIfNeeded": {
+            "action": "Use follow-up prompts to improve specific parts",
+            "example": "Make the vocabulary simpler for 4th-grade readers and add one real-life example."
+          }
+        },
+        "teacherSupport": "Clear checklist and editing strategies that protect instructional quality."
+      },
+      {
+        "id": "mod-4",
+        "title": "Workflow & Time-Related Problems",
+        "purpose": "Help teachers integrate AI into their existing routine so it actually saves time instead of creating extra work.",
+        "teacherPainPoint": "Teachers try AI, spend a long time fixing the results, and conclude it is faster to do the work manually.",
+        "detailedProcess": {
+          "step1_firstDraftRule": {
+            "action": "Use AI only for the first draft (60-70% of the work)",
+            "rule": "Always complete and personalize the final version yourself."
+          },
+          "step2_chooseRightTasks": {
+            "action": "Use AI for high-effort, repetitive tasks",
+            "goodTasks": ["Leveled readings", "Quiz questions", "Lesson skeletons", "Differentiation", "Rubrics"],
+            "avoidTasks": ["Highly creative or deeply personal content that needs your unique voice from the start"]
+          },
+          "step3_buildSimpleRoutine": {
+            "action": "Create a light weekly workflow",
+            "example": "Generate materials early in the week, make light edits, save reusable prompts."
+          },
+          "step4_organizeOutputs": {
+            "action": "Save good prompts and results in a personal folder",
+            "benefit": "Reuse successful prompts instead of starting from zero every time."
+          }
+        },
+        "teacherSupport": "Practical routines that fit real teacher schedules."
+      },
+      {
+        "id": "mod-5",
+        "title": "Differentiation, Accessibility & Equity Problems",
+        "purpose": "Enable teachers to quickly create materials that support diverse learners, including different reading levels and multilingual students.",
+        "teacherPainPoint": "Creating multiple versions of the same material for different students is extremely time-consuming.",
+        "detailedProcess": {
+          "step1_requestMultipleLevels": {
+            "action": "Ask for several reading levels in one prompt",
+            "examplePrompt": "Create the same short passage about the water cycle at 3rd-grade, 5th-grade, and 7th-grade reading levels."
+          },
+          "step2_supportLanguageLearners": {
+            "action": "Request simplified language, vocabulary support, or translations",
+            "method": "Specify 'simple sentences' or 'include key vocabulary with definitions'."
+          },
+          "step3_checkAccessibility": {
+            "action": "Review for clarity, structure, and inclusivity",
+            "focus": "Clear headings, short paragraphs, and culturally appropriate examples."
+          }
+        },
+        "teacherSupport": "Fast methods to produce differentiated materials without starting from scratch."
+      },
+      {
+        "id": "mod-6",
+        "title": "Technical, Privacy & Practical Limitations",
+        "purpose": "Help teachers use AI safely and effectively within free-plan limits and school constraints.",
+        "teacherPainPoint": "Teachers worry about student data, hit usage limits, or struggle to export and share content.",
+        "detailedProcess": {
+          "step1_protectPrivacy": {
+            "action": "Never enter student names, grades, or personal information",
+            "safePractice": "Use general descriptions only (e.g., '5th-grade students who need reading support')."
+          },
+          "step2_workWithinLimits": {
+            "action": "Prioritize the most valuable tasks on free plans",
+            "strategy": "Generate core materials first and save them outside the tool."
+          },
+          "step3_exportAndSave": {
+            "action": "Always export or copy important results immediately",
+            "recommendedFormats": ["Google Docs", "PDF", "Word"]
+          }
+        },
+        "teacherSupport": "Clear safety rules and practical workarounds for free-tier limitations."
+      },
+      {
+        "id": "mod-7",
+        "title": "Building Confidence & Sustainable Habits",
+        "purpose": "Help teachers build long-term confidence and a simple personal system so AI use becomes a helpful habit rather than a source of stress.",
+        "teacherPainPoint": "Teachers try many tools, feel overwhelmed, and eventually stop using AI altogether.",
+        "detailedProcess": {
+          "step1_startSmall": {
+            "action": "Choose only one task and one tool to practice for the first two weeks",
+            "example": "Use AI only for creating leveled readings."
+          },
+          "step2_buildPersonalToolkit": {
+            "action": "Select 2-3 approaches that work best for your teaching style",
+            "result": "A small, reliable set of prompts and tools instead of constant switching."
+          },
+          "step3_reflectAndAdjust": {
+            "action": "Regularly ask: Did this actually save me time?",
+            "decision": "Keep what works and stop what doesn’t."
+          },
+          "step4_maintainBalance": {
+            "action": "Remember that teacher judgment always comes last",
+            "principle": "AI assists. The teacher decides."
+          }
+        },
+        "teacherSupport": "Encouragement and simple habits that lead to lasting, low-stress AI use."
+      }
+    ],
+    "courseOutcome": "Teachers finish the course able to write better prompts, navigate AI tools confidently, evaluate and improve outputs quickly, protect student privacy, differentiate materials efficiently, and integrate AI into their workflow in a sustainable way."
+  }
+}

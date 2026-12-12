@@ -6,55 +6,34 @@
   color-scheme: light;
 }
 
-body {
-  @apply bg-paper text-ink font-sans antialiased;
-}
-
-::selection {
-  background: #d7ebdf;
-}
-
-:focus-visible {
-  outline: 2px solid #1f6a4a;
-  outline-offset: 2px;
-}
-
-@layer components {
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition;
-  }
-
-  .btn:disabled {
-    @apply cursor-not-allowed opacity-50;
-  }
-
-  .btn-primary {
-    @apply btn bg-pine text-paper hover:bg-pine-dark;
-  }
-
-  .btn-secondary {
-    @apply btn bg-white text-ink ring-1 ring-ink/15 hover:bg-paper-deep;
-  }
-
-  .field {
-    @apply w-full rounded-2xl border border-ink/15 bg-white px-4 py-3 text-base text-ink shadow-sm placeholder:text-ink/40;
-  }
-
-  .field:focus {
-    @apply border-pine outline-none ring-2 ring-pine/30;
-  }
-
-  .card {
-    @apply rounded-3xl border border-line bg-white shadow-card;
-  }
-}
-
-@media print {
-  .no-print {
-    display: none !important;
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background: white !important;
+    @apply bg-paper font-sans text-ink;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role="button"], [role="tab"]):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

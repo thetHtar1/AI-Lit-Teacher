@@ -2,7 +2,7 @@
   "name": "ai-fellow-teacher-toolkit",
   "version": "1.0.0",
   "private": true,
-  "description": "Problem-first AI literacy micro-practice for K-12 teachers.",
+  "description": "Classwise Teacher Learning Hub: a self-paced course on solving common classroom challenges with AI.",
   "engines": {
     "node": ">=20"
   },
@@ -10,22 +10,26 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
-    "minio": "^8.0.6",
     "next": "^15.5.7",
     "react": "^19.2.1",
-    "react-dom": "^19.2.1",
-    "server-only": "^0.0.1"
+    "react-dom": "^19.2.1"
   },
   "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
     "@types/node": "^22.19.3",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.3.1",
     "autoprefixer": "^10.4.22",
+    "jsdom": "^31.2.0",
     "postcss": "^8.5.6",
     "tailwindcss": "^3.4.18",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
   }
 }
